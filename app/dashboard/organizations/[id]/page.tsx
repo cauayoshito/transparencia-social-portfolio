@@ -81,7 +81,7 @@ export default async function OrganizationDetailPage({
     );
   }
 
-  // P1.6: Resolver perfil — INVESTOR/CONSULTANT = somente leitura
+  // INVESTOR e CONSULTANT veem a organização em modo somente leitura
   let canEdit = true;
   let viewerLabel = "";
   try {

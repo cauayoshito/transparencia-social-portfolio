@@ -73,7 +73,6 @@ export default function NewProjectForm({
 
       <form action={action} className="space-y-6 p-4 sm:p-5">
         <div className="grid gap-5 md:grid-cols-2">
-          {/* Nome do projeto */}
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-slate-700">
               Nome do projeto
@@ -86,7 +85,6 @@ export default function NewProjectForm({
             />
           </div>
 
-          {/* Organização */}
           <div>
             <label className="block text-sm font-medium text-slate-700">
               Organização
@@ -113,7 +111,6 @@ export default function NewProjectForm({
             </select>
           </div>
 
-          {/* Modelo do projeto */}
           <div>
             <label className="block text-sm font-medium text-slate-700">
               Modelo do projeto
@@ -135,7 +132,6 @@ export default function NewProjectForm({
             </select>
           </div>
 
-          {/* Financiador vinculado */}
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-slate-700">
               Financiador vinculado
@@ -173,7 +169,6 @@ export default function NewProjectForm({
             )}
           </div>
 
-          {/* Status (somente leitura) */}
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-slate-700">
               Status inicial
@@ -185,7 +180,6 @@ export default function NewProjectForm({
             />
           </div>
 
-          {/* Descrição */}
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-slate-700">
               Resumo do projeto (opcional)

@@ -107,7 +107,7 @@ export default function AcceptEntityInviteForm({ initialToken = "" }: Props) {
         Aceitar convite
       </h1>
       <p className="mt-1 text-sm text-slate-600">
-        Cole o token do convite para formalizar seu vinculo.
+        Cole o token do convite para formalizar seu vínculo.
       </p>
 
       <label

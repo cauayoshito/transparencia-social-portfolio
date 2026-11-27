@@ -86,15 +86,15 @@ async function upsertProjectMembership(
 }
 
 /**
- * Helper: resolve organization IDs the investor has access to via
+ * Resolve as organizações que o financiador acessa, pelo caminho
  * investor_memberships → organization_investor_links.
- * Returns an array of organization_id strings (may be empty).
+ * Pode retornar lista vazia.
  */
 async function getInvestorOrgIds(userId: string): Promise<string[]> {
   const supabase = createClient();
   const db = supabase as any;
 
-  // 1. Get investor_id(s) for this user
+  // 1. investor_id(s) do usuário
   const { data: memberships, error: memErr } = await db
     .schema("public")
     .from("investor_memberships")
@@ -108,7 +108,7 @@ async function getInvestorOrgIds(userId: string): Promise<string[]> {
     .filter(Boolean);
   if (investorIds.length === 0) return [];
 
-  // 2. Get organization_ids linked to those investors
+  // 2. Organizações vinculadas a esses financiadores
   const { data: links, error: linkErr } = await db
     .schema("public")
     .from("organization_investor_links")
@@ -127,7 +127,7 @@ export async function listProjectsForUser(
   const supabase = createClient();
   const db = supabase as any;
 
-  // Path 1: project_memberships (ORG owner, manually added participants)
+  // Caminho 1: project_memberships (dono ORG e participantes adicionados)
   const membershipRes = await db
     .schema("public")
     .from("project_memberships")
@@ -136,13 +136,13 @@ export async function listProjectsForUser(
 
   if (membershipRes.error) {
     throw serviceError(
-      "Falha ao buscar participacoes do projeto",
+      "Falha ao buscar participações do projeto",
       membershipRes.error,
       "project_memberships.select",
     );
   }
 
-  // Path 2: project_consultants (consultant assigned to project)
+  // Caminho 2: project_consultants (consultor atribuído ao projeto)
   const consultantRes = await db
     .schema("public")
     .from("project_consultants")
@@ -158,7 +158,7 @@ export async function listProjectsForUser(
     );
   }
 
-  // Collect IDs from path 1 + 2
+  // Junta os IDs dos caminhos 1 e 2
   const directIds = new Set(
     [
       ...(membershipRes.data ?? []).map((m: any) => m.project_id),
@@ -166,7 +166,7 @@ export async function listProjectsForUser(
     ].filter(Boolean),
   );
 
-  // Path 3: investor — investor_memberships → organization_investor_links → projects by org
+  // Caminho 3: financiador, via investor_memberships → organization_investor_links → projetos da org
   const investorOrgIds = await getInvestorOrgIds(userId);
   let investorProjectIds: string[] = [];
 
@@ -207,7 +207,7 @@ export async function getProjectByIdForUser(
   const supabase = createClient();
   const db = supabase as any;
 
-  // Path 1: project_memberships
+  // Caminho 1: project_memberships
   const membershipRes = await db
     .schema("public")
     .from("project_memberships")
@@ -224,7 +224,7 @@ export async function getProjectByIdForUser(
     );
   }
 
-  // Path 2: project_consultants
+  // Caminho 2: project_consultants
   const consultantRes = await db
     .schema("public")
     .from("project_consultants")
@@ -244,7 +244,7 @@ export async function getProjectByIdForUser(
 
   let hasAccess = Boolean(membershipRes.data || consultantRes.data);
 
-  // Path 3: investor — check if user's investor org is linked to this project's org
+  // Caminho 3: financiador, se a org do projeto está vinculada a ele
   if (!hasAccess) {
     const investorOrgIds = await getInvestorOrgIds(userId);
     if (investorOrgIds.length > 0) {
@@ -291,7 +291,7 @@ export async function createProject(
 
   if (authError || !user) {
     throw serviceError(
-      "Usuario nao autenticado",
+      "Usuário não autenticado",
       authError ?? "Sem user",
       "auth.getUser()",
     );
@@ -309,7 +309,7 @@ export async function createProject(
   }
 
   if (!organizationId) {
-    throw new Error("Nao foi possivel determinar a organizacao do projeto.");
+    throw new Error("Não foi possível determinar a organização do projeto.");
   }
 
   const linkedEntityId = String(payload.linked_entity_id ?? "").trim();
@@ -327,13 +327,13 @@ export async function createProject(
 
   if (!linkedEntity) {
     throw new Error(
-      "Selecione um financiador cadastrado da organizacao para continuar.",
+      "Selecione um financiador cadastrado da organização para continuar.",
     );
   }
 
   if (String(linkedEntity.status ?? "").toUpperCase() !== "ACTIVE") {
     throw new Error(
-      "O financiador selecionado nao esta ativo para novos projetos.",
+      "O financiador selecionado não está ativo para novos projetos.",
     );
   }
 
@@ -344,7 +344,7 @@ export async function createProject(
 
   if (!linkedEntityName || !linkedEntityType) {
     throw new Error(
-      "O financiador selecionado nao possui dados suficientes para vincular ao projeto.",
+      "O financiador selecionado não possui dados suficientes para vincular ao projeto.",
     );
   }
 
@@ -372,7 +372,7 @@ export async function createProject(
 
   if (!data?.id) {
     throw new Error(
-      "A funcao create_project_secure nao retornou um projeto valido.",
+      "A função create_project_secure não retornou um projeto válido.",
     );
   }
 
@@ -699,7 +699,7 @@ export async function removeProjectParticipant(
   if (currentRes.data) {
     if (String(currentRes.data.role).toUpperCase() === "OWNER") {
       throw new Error(
-        "O criador do projeto nao pode ser removido dos participantes.",
+        "O criador do projeto não pode ser removido dos participantes.",
       );
     }
 

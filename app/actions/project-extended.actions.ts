@@ -13,7 +13,7 @@ function isRedirectError(err: unknown): boolean {
 }
 
 /**
- * Salva os campos estendidos do projeto (alinhamento com protótipo PHI).
+ * Salva os campos estendidos do projeto.
  * Campos: state_uf, area_of_action, target_audience, start_date, end_date,
  * total_value, people_served, coordinator_name, observations, is_incentivado
  */
@@ -29,14 +29,14 @@ export async function updateProjectExtendedAction(formData: FormData) {
       return go("&error=" + encodeURIComponent("ID do projeto não informado."));
     }
 
-    // FIX: Verificar que o usuário tem acesso ao projeto
+    // Verificar que o usuário tem acesso ao projeto
     const { getProjectByIdForUser } = await import("@/services/projects.service");
     const project = await getProjectByIdForUser(projectId, user.id);
     if (!project) {
       return go("&error=" + encodeURIComponent("Acesso negado ao projeto."));
     }
 
-    // Item 7: Visão geral editável somente até o envio (rascunho ou devolvido).
+    // Visão geral editável somente até o envio (rascunho ou devolvido).
     const projStatus = String((project as any).status ?? "")
       .trim()
       .toUpperCase();
@@ -49,7 +49,6 @@ export async function updateProjectExtendedAction(formData: FormData) {
       );
     }
 
-    // Collect target audience checkboxes
     const targetAudience: string[] = [];
     const audienceOptions = [
       "criancas", "adolescentes", "jovens", "adultos", "idosos",
@@ -85,7 +84,7 @@ export async function updateProjectExtendedAction(formData: FormData) {
       updated_at: new Date().toISOString(),
     };
 
-    // ── Campos específicos por tipo de projeto (Fase 2) ──
+    // Campos específicos por tipo de projeto (Fase 2)
     // Chaves definidas nos formulários do cliente; gravadas em overview_data
     // (JSON) com merge sobre o valor existente. Inputs usam prefixo extra__.
     const TYPE_EXTRA_KEYS: Record<string, string[]> = {

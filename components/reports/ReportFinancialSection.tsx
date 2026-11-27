@@ -1,5 +1,5 @@
 /**
- * Seções financeiras do relatório (12-15 do protótipo PHI)
+ * Seções financeiras do relatório.
  * Renderizadas dentro da página de edição do relatório.
  *
  * - Relatório financeiro (tabela de itens orçamentários)
@@ -123,9 +123,7 @@ export default function ReportFinancialSection({
 
   return (
     <div className="space-y-8">
-      {/* ============================================================ */}
       {/* Relatório financeiro */}
-      {/* ============================================================ */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white">
           Relatório financeiro
@@ -225,9 +223,7 @@ export default function ReportFinancialSection({
           </div>
         )}
       </section>
-      {/* ============================================================ */}
       {/* Relação de recibos e notas fiscais */}
-      {/* ============================================================ */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white">
           Relação de recibos e notas fiscais
@@ -284,9 +280,7 @@ export default function ReportFinancialSection({
           <ReportReceiptForm reportId={reportId} budgetItems={budgetItems} />
         )}
       </section>
-      {/* ============================================================ */}
       {/* Repasse do recurso */}
-      {/* ============================================================ */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white">
           Repasse do recurso
@@ -364,9 +358,7 @@ export default function ReportFinancialSection({
           </div>
         )}
       </section>
-      {/* ============================================================ */}
       {/* Relatório de remanejamento */}
-      {/* ============================================================ */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white">
           Relatório de remanejamento
@@ -426,9 +418,7 @@ export default function ReportFinancialSection({
           />
         )}
       </section>
-      {/* ============================================================ */}
       {/* Extratos Bancários */}
-      {/* ============================================================ */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white">
           Extratos Bancários

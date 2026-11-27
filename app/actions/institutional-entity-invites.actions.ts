@@ -30,7 +30,7 @@ export async function revokeInstitutionalEntityInviteAction(formData: FormData) 
     const message =
       error instanceof Error && error.message
         ? error.message
-        : "Nao foi possivel revogar o convite agora.";
+        : "Não foi possível revogar o convite agora.";
 
     redirect(`/dashboard/entities?error=${enc(message)}`);
   }

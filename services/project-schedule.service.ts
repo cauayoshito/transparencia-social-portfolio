@@ -31,7 +31,7 @@ export type ProjectCounterpart = {
   updated_at: string;
 };
 
-// ── Cronograma ──
+// Cronograma
 
 export async function listProjectScheduleItems(
   projectId: string,
@@ -86,7 +86,7 @@ export async function deleteProjectScheduleItem(
   if (error) throw new Error(`Falha ao remover item do cronograma: ${error.message}`);
 }
 
-// ── Contrapartidas ──
+// Contrapartidas
 
 export async function listProjectCounterparts(
   projectId: string,

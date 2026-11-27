@@ -92,7 +92,7 @@ async function requireProjectAccessByReportId(
 }
 
 /**
- * P0: Projetos visíveis do usuário para o SELECT em /dashboard/reports
+ * Projetos visíveis do usuário para o SELECT em /dashboard/reports
  * Não assume coluna "name" (pode ser title/project_name).
  */
 export async function listProjectsForUserReports(
@@ -161,7 +161,7 @@ export async function listReportsForUser(userId: string) {
   const supabase = createClient();
   const db = supabase as any;
 
-  // Get accessible project IDs for this user (ORG, CONSULTANT, and INVESTOR paths)
+  // Projetos que o usuário acessa (caminhos ORG, CONSULTANT e INVESTOR)
   let accessibleProjectIds: string[];
   try {
     const projects = await listProjectsForUser(userId);
@@ -218,7 +218,7 @@ export async function listReportsForUser(userId: string) {
     }
   }
 
-  // Fallback: select reports without join, then resolve labels manually
+  // Fallback: busca os relatórios sem join e resolve os nomes dos projetos à parte
   const { data: raw, error: repErr } = await db
     .from("reports")
     .select(
@@ -318,8 +318,9 @@ export async function listProjectReportAttachments(
 
   const reportIds = reports.map((r) => r.id).filter(Boolean);
 
-  // FIX: Aggregate from BOTH sources — JSON attachments AND normalized tables
-  // Source 1: JSON-based attachments from report_versions.data.__assets
+  // Os anexos estão em dois lugares: no JSON de report_versions.data.__assets
+  // (formato antigo) e nas tabelas normalizadas. Junta os dois.
+  // Fonte 1: anexos no JSON de report_versions.data.__assets
   for (const report of reports) {
     const { data: version } = await db
       .from("report_versions")
@@ -348,7 +349,7 @@ export async function listProjectReportAttachments(
     }
   }
 
-  // Source 2: Normalized tables (report_receipts, report_bank_statements)
+  // Fonte 2: tabelas normalizadas (report_receipts, report_bank_statements)
   if (reportIds.length > 0) {
     const reportTitleMap = new Map<string, string>();
     for (const report of reports) {
@@ -359,7 +360,7 @@ export async function listProjectReportAttachments(
       );
     }
 
-    // Deduplicate by file_path to avoid showing same file from both sources
+    // Remove duplicados por file_path, já que o mesmo arquivo pode estar nas duas fontes
     const existingReceiptPaths = new Set(receipts.map((r: any) => r.path).filter(Boolean));
     const existingBsPaths = new Set(bankStatements.map((b: any) => b.path).filter(Boolean));
 
@@ -488,7 +489,7 @@ export async function getReportDetail(reportId: string, userId: string) {
 }
 
 /**
- * ✅ FIX P0: Save draft robusto (não quebra com .single() quando RLS não retorna linha)
+ * Salva o rascunho sem usar .single(), que quebra quando a RLS não retorna linha.
  */
 export async function saveDraft(
   reportId: string,
@@ -622,8 +623,8 @@ export async function submitReport(
   const db = supabase as any;
   const current = await getCurrentVersion(reportId);
 
-  // P1: Validar comprovante de despesa obrigatório
-  // FIX: Verificar AMBAS as fontes — JSON (__assets.attachments.receipts) E tabela report_receipts
+  // Validar comprovante de despesa obrigatório
+  // Confere as duas fontes: JSON (__assets.attachments.receipts) e a tabela report_receipts
   const currentData = (current?.data as any) ?? {};
   const assets = currentData.__assets ?? {};
   const attachments = assets.attachments ?? {};
@@ -848,7 +849,7 @@ async function reviewReport(
 }
 
 /**
- * P1.4/P1.5: Busca a revisão mais recente de um relatório.
+ * Busca a revisão mais recente de um relatório.
  * Usado para exibir o comentário do financiador/consultor na detail page.
  */
 export async function getLatestReview(reportId: string) {
@@ -896,7 +897,7 @@ export async function approveReport(
 
 /**
  * @deprecated No novo fluxo, CONSULTOR aprova/devolve diretamente via reviewReport().
- * Mantido para backward-compatibility. Registra recomendação sem mudar status.
+ * Mantido por compatibilidade. Registra recomendação sem mudar status.
  */
 export async function recommendReport(
   reportId: string,
@@ -940,7 +941,7 @@ export async function recommendReport(
 }
 
 /**
- * P3.1: Busca a recomendação do consultor (se existir) para exibir ao investor.
+ * Busca a recomendação do consultor (se existir) para exibir ao investor.
  */
 export async function getConsultantRecommendation(reportId: string) {
   try {
@@ -1029,7 +1030,7 @@ export async function getReportTemplateForProjectType(projectType: string) {
 }
 
 /**
- * P1: Duplicar / Excluir
+ * Duplicar / Excluir
  */
 export async function duplicateReport(reportId: string, userId: string) {
   const original = await requireProjectAccessByReportId(reportId, userId);

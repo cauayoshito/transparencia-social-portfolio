@@ -53,9 +53,7 @@ export type ProjectBudgetSnapshot = {
   };
 };
 
-// ---------------------------------------------------------------------------
-// Read
-// ---------------------------------------------------------------------------
+// Leitura
 
 export async function listProjectBudgetItems(
   projectId: string,
@@ -109,9 +107,7 @@ export async function getProjectBudgetSnapshot(
   return { items, transfers, totals };
 }
 
-// ---------------------------------------------------------------------------
-// Write – budget items
-// ---------------------------------------------------------------------------
+// Escrita: itens de orçamento
 
 export async function upsertProjectBudgetItem(
   projectId: string,
@@ -174,9 +170,7 @@ export async function deleteProjectBudgetItem(
   if (error) throw new Error(`Falha ao remover item do orçamento: ${error.message}`);
 }
 
-// ---------------------------------------------------------------------------
-// Write – planned transfers
-// ---------------------------------------------------------------------------
+// Escrita: repasses previstos
 
 export async function upsertProjectPlannedTransfer(
   projectId: string,

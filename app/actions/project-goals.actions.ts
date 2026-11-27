@@ -37,7 +37,7 @@ export async function createProjectGoalAction(formData: FormData) {
   if (!projectId) {
     redirect(
       `/dashboard/projects?error=${encodeURIComponent(
-        "Nao foi possivel identificar o projeto."
+        "Não foi possível identificar o projeto."
       )}`
     );
   }
@@ -56,7 +56,7 @@ export async function createProjectGoalAction(formData: FormData) {
     });
   } catch (error) {
     redirectToProjectPlan(projectId, {
-      error: readErrorMessage(error, "Nao foi possivel cadastrar a meta."),
+      error: readErrorMessage(error, "Não foi possível cadastrar a meta."),
     });
   }
 
@@ -75,14 +75,14 @@ export async function updateProjectGoalAction(formData: FormData) {
   if (!projectId) {
     redirect(
       `/dashboard/projects?error=${encodeURIComponent(
-        "Nao foi possivel identificar o projeto."
+        "Não foi possível identificar o projeto."
       )}`
     );
   }
 
   if (!goalId) {
     redirectToProjectPlan(projectId, {
-      error: "Nao foi possivel identificar a meta selecionada.",
+      error: "Não foi possível identificar a meta selecionada.",
     });
   }
 
@@ -99,7 +99,7 @@ export async function updateProjectGoalAction(formData: FormData) {
     });
   } catch (error) {
     redirectToProjectPlan(projectId, {
-      error: readErrorMessage(error, "Nao foi possivel atualizar a meta."),
+      error: readErrorMessage(error, "Não foi possível atualizar a meta."),
     });
   }
 
@@ -118,14 +118,14 @@ export async function deleteProjectGoalAction(formData: FormData) {
   if (!projectId) {
     redirect(
       `/dashboard/projects?error=${encodeURIComponent(
-        "Nao foi possivel identificar o projeto."
+        "Não foi possível identificar o projeto."
       )}`
     );
   }
 
   if (!goalId) {
     redirectToProjectPlan(projectId, {
-      error: "Nao foi possivel identificar a meta selecionada.",
+      error: "Não foi possível identificar a meta selecionada.",
     });
   }
 
@@ -133,7 +133,7 @@ export async function deleteProjectGoalAction(formData: FormData) {
     await deleteProjectGoal(goalId, projectId);
   } catch (error) {
     redirectToProjectPlan(projectId, {
-      error: readErrorMessage(error, "Nao foi possivel remover a meta."),
+      error: readErrorMessage(error, "Não foi possível remover a meta."),
     });
   }
 

@@ -46,7 +46,7 @@ function projectTypeLabel(value?: string | null) {
 
   if (v === "INCENTIVADO") return "Incentivos Fiscais";
   if (v === "RECURSOS_PUBLICOS") return "Recursos Publicos";
-  if (v === "RECURSOS_PROPRIOS") return "Recursos Proprios";
+  if (v === "RECURSOS_PROPRIOS") return "Recursos Próprios";
 
   return value ?? "-";
 }
@@ -73,7 +73,7 @@ function formatDate(value: string | null | undefined) {
 }
 
 function formatDueDate(value: string | null | undefined) {
-  return formatDate(value) ?? "Prazo nao definido";
+  return formatDate(value) ?? "Prazo não definido";
 }
 
 export default async function ProjectPlan({
@@ -100,12 +100,12 @@ export default async function ProjectPlan({
 
   const goalsLoadError =
     goalsResult.status === "rejected"
-      ? "Nao foi possivel carregar as metas deste projeto agora."
+      ? "Não foi possível carregar as metas deste projeto agora."
       : null;
 
   const milestonesLoadError =
     milestonesResult.status === "rejected"
-      ? "Nao foi possivel carregar o cronograma deste projeto agora."
+      ? "Não foi possível carregar o cronograma deste projeto agora."
       : null;
 
   const goalTitleById = new Map(goals.map((goal) => [goal.id, goal.title]));
@@ -154,16 +154,16 @@ export default async function ProjectPlan({
 
           <div>
             <label className="mb-2 block text-sm font-medium text-slate-900">
-              Objetivos especificos
+              Objetivos específicos
             </label>
             <textarea
               name="objective_specific"
               defaultValue={plan.objective_specific}
               className="min-h-[140px] w-full resize-y rounded-lg border border-slate-200 bg-white p-3 text-sm outline-none focus:border-slate-300"
-              placeholder="Liste os objetivos especificos que detalham o objetivo geral."
+              placeholder="Liste os objetivos específicos que detalham o objetivo geral."
             />
             <p className="mt-2 text-xs text-slate-500">
-              Obrigatorio para enviar o projeto para analise.
+              Obrigatório para enviar o projeto para análise.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export default async function ProjectPlan({
               placeholder="Descreva como o projeto sera executado: abordagem, etapas e metodos."
             />
             <p className="mt-2 text-xs text-slate-500">
-              Obrigatorio para enviar o projeto para analise.
+              Obrigatório para enviar o projeto para análise.
             </p>
           </div>
 
@@ -199,7 +199,7 @@ export default async function ProjectPlan({
             Metas do projeto
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Cadastre as metas que orientam a execucao e o acompanhamento deste
+            Cadastre as metas que orientam a execução e o acompanhamento deste
             projeto.
           </p>
         </div>
@@ -228,7 +228,7 @@ export default async function ProjectPlan({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label className="mb-2 block text-sm font-medium text-slate-900">
-                    Titulo
+                    Título
                   </label>
                   <input
                     name="title"
@@ -273,7 +273,7 @@ export default async function ProjectPlan({
                   <input
                     name="indicator"
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-300"
-                    placeholder="Ex: numero de beneficiarios"
+                    placeholder="Ex: número de beneficiários"
                   />
                 </div>
 
@@ -295,13 +295,13 @@ export default async function ProjectPlan({
                   <input
                     name="verification"
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-300"
-                    placeholder="Ex: lista de presenca, relatorio fotografico"
+                    placeholder="Ex: lista de presença, relatório fotográfico"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
                   <label className="mb-2 block text-sm font-medium text-slate-900">
-                    Descricao
+                    Descrição
                   </label>
                   <textarea
                     name="description"
@@ -374,7 +374,7 @@ export default async function ProjectPlan({
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div className="sm:col-span-2">
                           <label className="mb-2 block text-sm font-medium text-slate-900">
-                            Titulo
+                            Título
                           </label>
                           <input
                             name="title"
@@ -454,7 +454,7 @@ export default async function ProjectPlan({
 
                         <div className="sm:col-span-2">
                           <label className="mb-2 block text-sm font-medium text-slate-900">
-                            Descricao
+                            Descrição
                           </label>
                           <textarea
                             name="description"
@@ -505,8 +505,8 @@ export default async function ProjectPlan({
             Cronograma do projeto
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Organize os principais marcos de execucao, com periodo, status e
-            vinculo opcional com as metas cadastradas.
+            Organize os principais marcos de execução, com período, status e
+            vínculo opcional com as metas cadastradas.
           </p>
         </div>
 
@@ -523,15 +523,15 @@ export default async function ProjectPlan({
                 Novo marco
               </h4>
               <p className="mt-1 text-sm text-slate-600">
-                Cadastre uma etapa relevante do projeto. O vinculo com meta e
+                Cadastre uma etapa relevante do projeto. O vínculo com meta é
                 opcional.
               </p>
             </div>
 
             {goals.length === 0 && (
               <div className="mb-4 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-600">
-                Este projeto ainda nao tem metas cadastradas. Voce pode criar o
-                marco sem vinculo por enquanto.
+                Este projeto ainda não tem metas cadastradas. Você pode criar o
+                marco sem vínculo por enquanto.
               </div>
             )}
 
@@ -541,13 +541,13 @@ export default async function ProjectPlan({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label className="mb-2 block text-sm font-medium text-slate-900">
-                    Titulo
+                    Título
                   </label>
                   <input
                     name="title"
                     required
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-300"
-                    placeholder="Ex: Iniciar mobilizacao do publico"
+                    placeholder="Ex: Iniciar mobilização do público"
                   />
                 </div>
 
@@ -560,7 +560,7 @@ export default async function ProjectPlan({
                     defaultValue=""
                     className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-300"
                   >
-                    <option value="">Sem vinculo com meta</option>
+                    <option value="">Sem vínculo com meta</option>
                     {goals.map((goal) => (
                       <option key={goal.id} value={goal.id}>
                         {goal.title}
@@ -588,7 +588,7 @@ export default async function ProjectPlan({
 
                 <div>
                   <label className="mb-2 block text-sm font-medium text-slate-900">
-                    Data de inicio
+                    Data de início
                   </label>
                   <input
                     type="date"
@@ -610,7 +610,7 @@ export default async function ProjectPlan({
 
                 <div className="sm:col-span-2">
                   <label className="mb-2 block text-sm font-medium text-slate-900">
-                    Descricao
+                    Descrição
                   </label>
                   <textarea
                     name="description"
@@ -653,7 +653,7 @@ export default async function ProjectPlan({
                 {milestones.map((milestone) => {
                   const linkedGoalTitle = milestone.goal_id
                     ? goalTitleById.get(milestone.goal_id) ??
-                      "Meta indisponivel"
+                      "Meta indisponível"
                     : null;
 
                   return (
@@ -697,7 +697,7 @@ export default async function ProjectPlan({
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div className="sm:col-span-2">
                             <label className="mb-2 block text-sm font-medium text-slate-900">
-                              Titulo
+                              Título
                             </label>
                             <input
                               name="title"
@@ -716,7 +716,7 @@ export default async function ProjectPlan({
                               defaultValue={milestone.goal_id ?? ""}
                               className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-slate-300"
                             >
-                              <option value="">Sem vinculo com meta</option>
+                              <option value="">Sem vínculo com meta</option>
                               {goals.map((goal) => (
                                 <option key={goal.id} value={goal.id}>
                                   {goal.title}
@@ -744,7 +744,7 @@ export default async function ProjectPlan({
 
                           <div>
                             <label className="mb-2 block text-sm font-medium text-slate-900">
-                              Data de inicio
+                              Data de início
                             </label>
                             <input
                               type="date"
@@ -774,7 +774,7 @@ export default async function ProjectPlan({
 
                           <div className="sm:col-span-2">
                             <label className="mb-2 block text-sm font-medium text-slate-900">
-                              Descricao
+                              Descrição
                             </label>
                             <textarea
                               name="description"

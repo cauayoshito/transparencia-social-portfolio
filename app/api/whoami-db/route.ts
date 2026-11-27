@@ -8,7 +8,7 @@ export async function GET() {
 
   const { data: dbUid, error: dbUidError } = await supabase.rpc(
     "phi_debug_auth_uid"
-  ); // vamos criar essa função já já
+  );
 
   return NextResponse.json({
     appUser: userData?.user ?? null,

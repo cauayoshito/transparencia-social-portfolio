@@ -20,7 +20,7 @@ export async function uploadOrganizationDocumentAction(formData: FormData) {
 
   if (!orgId || !docTypeCode || !docName) {
     redirect(
-      `/dashboard/organizations/${orgId}/documents?error=Parametros%20invalidos`
+      `/dashboard/organizations/${orgId}/documents?error=Par%C3%A2metros%20inv%C3%A1lidos`
     );
   }
 
@@ -66,7 +66,7 @@ export async function deleteOrganizationDocumentAction(formData: FormData) {
   const docId = String(formData.get("docId") ?? "");
   if (!orgId || !docId)
     redirect(
-      `/dashboard/organizations/${orgId}/documents?error=Parametros%20invalidos`
+      `/dashboard/organizations/${orgId}/documents?error=Par%C3%A2metros%20inv%C3%A1lidos`
     );
 
   const supabase = createClient();

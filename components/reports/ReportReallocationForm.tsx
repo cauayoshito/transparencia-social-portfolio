@@ -74,7 +74,6 @@ export default function ReportReallocationForm({ reportId, budgetItems }: Props)
           value={isOutro ? "" : novoItemId}
         />
 
-        {/* Tipo Anterior */}
         <div>
           <label className="mb-1 block text-xs text-slate-600">
             Tipo anterior
@@ -97,7 +96,6 @@ export default function ReportReallocationForm({ reportId, budgetItems }: Props)
           </select>
         </div>
 
-        {/* Item Anterior */}
         <div>
           <label className="mb-1 block text-xs text-slate-600">
             Item anterior
@@ -120,7 +118,6 @@ export default function ReportReallocationForm({ reportId, budgetItems }: Props)
           </select>
         </div>
 
-        {/* Saldo disponível (auto) */}
         <div>
           <label className="mb-1 block text-xs text-slate-600">
             Saldo disponível
@@ -130,7 +127,6 @@ export default function ReportReallocationForm({ reportId, budgetItems }: Props)
           </div>
         </div>
 
-        {/* Novo Tipo */}
         <div>
           <label className="mb-1 block text-xs text-slate-600">Novo tipo</label>
           <select
@@ -150,7 +146,6 @@ export default function ReportReallocationForm({ reportId, budgetItems }: Props)
           </select>
         </div>
 
-        {/* Novo Item (+ Outro) */}
         <div>
           <label className="mb-1 block text-xs text-slate-600">Novo item</label>
           <select
@@ -179,7 +174,6 @@ export default function ReportReallocationForm({ reportId, budgetItems }: Props)
           )}
         </div>
 
-        {/* Valor Remanejado */}
         <div>
           <label className="mb-1 block text-xs text-slate-600">
             Valor a remanejar (R$)

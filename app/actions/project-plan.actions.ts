@@ -75,7 +75,7 @@ export async function saveProjectPlanAction(formData: FormData) {
 
 /**
  * Autosave silencioso do plano: salva os mesmos campos de saveProjectPlanAction,
- * mas SEM redirect/toast/revalidate — retorna apenas o resultado para o cliente
+ * mas sem redirect, toast ou revalidate. Retorna só o resultado, para o cliente
  * atualizar o indicador "Salvando..." / "Salvo automaticamente".
  */
 export async function autosaveProjectPlanAction(

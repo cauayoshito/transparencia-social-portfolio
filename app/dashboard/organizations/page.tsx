@@ -132,7 +132,7 @@ export default async function DashboardOrganizationsPage({ searchParams }: Props
         </div>
       )}
 
-      {/* ── INVESTOR ─────────────────────────────────────────────── */}
+      {/* INVESTOR */}
       {role === "INVESTOR" && (
         <>
           {/* Formulário de convite */}
@@ -211,7 +211,7 @@ export default async function DashboardOrganizationsPage({ searchParams }: Props
                             </span>
                             {invite.org_name && (
                               <span className="text-xs text-slate-500">
-                                — {invite.org_name}
+                                · {invite.org_name}
                               </span>
                             )}
                           </div>
@@ -327,7 +327,7 @@ export default async function DashboardOrganizationsPage({ searchParams }: Props
         </>
       )}
 
-      {/* ── CONSULTANT ───────────────────────────────────────────── */}
+      {/* CONSULTANT */}
       {role === "CONSULTANT" && (
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-900">
@@ -346,7 +346,7 @@ export default async function DashboardOrganizationsPage({ searchParams }: Props
         </section>
       )}
 
-      {/* ── ORG ──────────────────────────────────────────────────── */}
+      {/* ORG */}
       {role === "ORG" && (
         <>
           {orgs.length === 0 ? (
@@ -368,8 +368,8 @@ export default async function DashboardOrganizationsPage({ searchParams }: Props
                 </h3>
                 <p className="mt-1 text-sm text-blue-800">
                   O financiador envia um link de aceite. Ao clicar no link,
-                  você cria sua conta e sua organização fica automaticamente
-                  vinculada — podendo criar projetos e relatórios.
+                  você cria sua conta e sua organização já fica vinculada a
+                  ele, pronta para criar projetos e relatórios.
                 </p>
               </div>
             </section>

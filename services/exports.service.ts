@@ -24,7 +24,7 @@ export async function createExportRecord(
     .single();
 
   if (error) {
-    throw new Error(`Falha ao criar registro de exportacao: ${error.message}`);
+    throw new Error(`Falha ao criar registro de exportação: ${error.message}`);
   }
 
   await logAction(
@@ -52,7 +52,7 @@ export async function listExportsByReport(reportId: string): Promise<ReportExpor
     .order("created_at", { ascending: false });
 
   if (error) {
-    throw new Error(`Falha ao listar exportacoes: ${error.message}`);
+    throw new Error(`Falha ao listar exportações: ${error.message}`);
   }
 
   const exportsRows = (data ?? []) as ReportExportRow[];

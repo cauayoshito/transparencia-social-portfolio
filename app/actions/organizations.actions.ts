@@ -45,18 +45,13 @@ function logDbError(tag: string, err: PostgrestErr) {
 
 export async function createOrganizationAction(formData: FormData) {
   /**
-   * P0.4: Criação livre de organização está BLOQUEADA.
+   * Criação livre de organização está BLOQUEADA.
    *
    * Regra de negócio: organização só deve existir vinculada a um financiador.
    * O fluxo correto é: financiador convida → organização aceita → org é criada.
    *
-   * DÍVIDA TÉCNICA (P1):
-   * - Criar tabela organization_investor_links
-   * - Implementar fluxo de convite completo (financiador → org)
-   * - Implementar fluxo de solicitação (org → financiador)
-   * - Ao aceitar convite, criar org + link + membership numa transação
-   *
-   * Por ora, redireciona com mensagem explicativa.
+   * A criação acontece no aceite do convite (financier-invites.actions.ts).
+   * Esta action só redireciona com uma mensagem explicativa.
    */
   redirect(
     `/dashboard/organizations?error=${enc(

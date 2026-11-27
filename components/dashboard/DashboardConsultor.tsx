@@ -18,7 +18,7 @@ export default function DashboardConsultor({
   projetos,
   relatorios,
 }: Props) {
-  // ── KPIs ──
+  // KPIs
   const totalRelatorios = relatorios.length;
   const aguardandoRevisao = relatorios.filter(
     (r) => String(r.status ?? "").toUpperCase() === "SUBMITTED"
@@ -28,12 +28,12 @@ export default function DashboardConsultor({
     return s === "APPROVED" || s === "RETURNED";
   }).length;
 
-  // ── Fila de revisão ──
+  // Fila de revisão
   const filaRevisao = relatorios
     .filter((r) => String(r.status ?? "").toUpperCase() === "SUBMITTED")
     .slice(0, 6);
 
-  // ── Projetos para revisar — projetos com relatórios SUBMITTED ──
+  // Projetos com relatórios SUBMITTED aguardando revisão
   const submittedCountByProject = relatorios.reduce(
     (acc: Record<string, number>, r: any) => {
       if (
@@ -50,20 +50,19 @@ export default function DashboardConsultor({
     (p: any) => submittedCountByProject[p.id] > 0
   );
 
-  // ── Projetos sob gestão ──
+  // Projetos sob gestão
   const projetosTop = projetos.slice(0, 5);
 
   return (
     <div className="min-w-0 space-y-6 sm:space-y-8">
-      {/* ── Header ── */}
+      {/* Header */}
       <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <h1 className="break-words text-2xl font-bold text-slate-900 sm:text-3xl">
             Olá, {nome}!
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Painel do consultor — acompanhe e revise relatórios dos projetos sob
-            sua gestão.
+            Relatórios dos projetos sob sua gestão, para acompanhar e revisar.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -71,17 +70,17 @@ export default function DashboardConsultor({
             href="/dashboard/reports"
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-amber-700 sm:w-auto"
           >
-            📋 Fila de revisão
+            Fila de revisão
           </Link>
         </div>
       </section>
 
-      {/* ── Relatórios ── */}
+      {/* Relatórios */}
       <h2 className="-mb-2 text-base font-semibold text-slate-900">
         Relatórios
       </h2>
 
-      {/* ── KPIs ── */}
+      {/* KPIs */}
       <section className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           title="Aguardando revisão"
@@ -106,7 +105,7 @@ export default function DashboardConsultor({
         />
       </section>
 
-      {/* ── Alerta de fila ── */}
+      {/* Alerta de fila */}
       {aguardandoRevisao > 0 && (
         <section className="rounded-xl border border-amber-200 bg-amber-50 p-4">
           <div className="flex items-start gap-3">
@@ -123,7 +122,7 @@ export default function DashboardConsultor({
         </section>
       )}
 
-      {/* ── Fila de revisão ── */}
+      {/* Fila de revisão */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="flex flex-col gap-2 border-b bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <h3 className="text-sm font-semibold text-slate-900">
@@ -172,10 +171,10 @@ export default function DashboardConsultor({
         )}
       </section>
 
-      {/* ── Projetos ── */}
+      {/* Projetos */}
       <h2 className="-mb-2 text-base font-semibold text-slate-900">Projetos</h2>
 
-      {/* ── Projetos para revisar — projetos com relatórios SUBMITTED ── */}
+      {/* Projetos com relatórios SUBMITTED aguardando revisão */}
       {projetosParaRevisar.length > 0 && (
         <section className="overflow-hidden rounded-xl border border-amber-200 bg-white">
           <div className="flex flex-col gap-2 border-b border-amber-200 bg-amber-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -219,7 +218,7 @@ export default function DashboardConsultor({
         </section>
       )}
 
-      {/* ── Projetos sob gestão ── */}
+      {/* Projetos sob gestão */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="flex flex-col gap-2 border-b bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <h3 className="text-sm font-semibold text-slate-900">

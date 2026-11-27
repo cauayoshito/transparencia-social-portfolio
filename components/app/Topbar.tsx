@@ -128,7 +128,7 @@ export default function Topbar({ user, onMenuClick, onLogout }: TopbarProps) {
         <div className="flex items-center gap-3">
           <div className="hidden flex-col items-end md:flex">
             <span className="text-sm font-semibold text-slate-900">{user.org}</span>
-            <Badge variant="primary">Organizacao</Badge>
+            <Badge variant="primary">Organização</Badge>
           </div>
 
           <div className="flex size-9 items-center justify-center rounded-full border border-slate-200 bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white shadow-sm">

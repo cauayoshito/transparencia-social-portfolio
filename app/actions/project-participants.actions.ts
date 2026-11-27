@@ -155,7 +155,7 @@ export async function removeProjectParticipantAction(formData: FormData) {
 }
 
 /**
- * P0: Investidor atribui consultor ao projeto.
+ * Investidor atribui consultor ao projeto.
  * Somente INVESTOR pode chamar esta action.
  * O consultor deve estar em consultant_links do investidor.
  */
@@ -248,7 +248,7 @@ export async function assignConsultantToProjectAction(formData: FormData) {
 }
 
 /**
- * P0: Investidor remove consultor do projeto.
+ * Investidor remove consultor do projeto.
  */
 export async function removeConsultantFromProjectAction(formData: FormData) {
   const user = (await requireUser()) as any;

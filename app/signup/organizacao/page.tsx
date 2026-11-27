@@ -1,5 +1,5 @@
 /**
- * /signup/organizacao — Ponto de entrada para org via convite.
+ * /signup/organizacao: ponto de entrada da organização, que só entra por convite.
  *
  * Com token    → redireciona para /accept-financier-invite?token=xxx
  * Sem token    → mostra mensagem de bloqueio com instruções
@@ -65,8 +65,8 @@ export default function SignupOrganizacaoPage({ searchParams }: Props) {
             </li>
             <li className="flex gap-2">
               <span className="shrink-0 font-bold text-slate-400">2.</span>
-              Você recebe um link de aceite — pode ser por e-mail, WhatsApp ou
-              outro canal combinado com o financiador.
+              Você recebe um link de aceite por e-mail, WhatsApp ou outro canal
+              combinado com o financiador.
             </li>
             <li className="flex gap-2">
               <span className="shrink-0 font-bold text-slate-400">3.</span>

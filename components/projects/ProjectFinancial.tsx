@@ -314,7 +314,7 @@ export default function ProjectFinancial({
               {/* Detalhes opcionais (spec Recursos Públicos) */}
               <details className="sm:col-span-6 rounded border border-slate-200 bg-white p-3">
                 <summary className="cursor-pointer text-xs font-medium text-slate-700">
-                  Detalhes do item (opcional) — Recursos Humanos / justificativa
+                  Detalhes do item (opcional): Recursos Humanos ou justificativa
                   de materiais
                 </summary>
                 <div className="mt-3 grid gap-3 sm:grid-cols-4">
@@ -393,7 +393,7 @@ export default function ProjectFinancial({
           <p className="mt-1 text-sm text-slate-600">
             Repasses previstos pelo financiador. Quando um repasse for
             efetivado, preencha <strong>Valor realizado</strong> e{" "}
-            <strong>Data do crédito</strong> — o resumo financeiro do relatório
+            <strong>Data do crédito</strong>. O resumo financeiro do relatório
             usa esses valores no cálculo do <strong>Repasse no período</strong>.
           </p>
           {!isApproved && (
@@ -560,7 +560,7 @@ export default function ProjectFinancial({
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Soma das despesas lançadas em todos os relatórios enviados deste
-            projeto. Não editável aqui — entradas são feitas em cada relatório.
+            projeto. Os lançamentos são feitos em cada relatório, não aqui.
           </p>
         </div>
 

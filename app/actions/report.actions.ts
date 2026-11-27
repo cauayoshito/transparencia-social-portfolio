@@ -51,7 +51,7 @@ function normalizeReportPeriodType(value: string): ReportPeriodType {
     return normalized as ReportPeriodType;
   }
   throw new Error(
-    `period_type invalido: ${value}. Valores aceitos: ${REPORT_PERIOD_TYPES.join(
+    `period_type inválido: ${value}. Valores aceitos: ${REPORT_PERIOD_TYPES.join(
       ", "
     )}.`
   );
@@ -128,9 +128,7 @@ function safeFileName(name: string) {
   return name.replace(/[^a-zA-Z0-9._-]/g, "_");
 }
 
-// =========================
-// P0: Criar
-// =========================
+// Criar
 
 export async function createReportAction(formData: FormData) {
   const user = await requireUser();
@@ -239,13 +237,11 @@ export async function createReportAction(formData: FormData) {
   revalidatePath(`/dashboard/reports`);
 
   // Relatório recém-criado já abre na tela de preenchimento (não no detalhe
-  // somente-leitura) — o usuário não precisa clicar em "Digitar relatório".
+  // somente-leitura), assim o usuário não precisa clicar em "Digitar relatório".
   redirect(`/dashboard/reports/${report.id}/edit`);
 }
 
-// =========================
-// P0: Salvar rascunho
-// =========================
+// Salvar rascunho
 
 export async function saveReportDraftAction(
   reportId: string,
@@ -278,9 +274,7 @@ export async function saveReportDraftFromEditorAction(
   redirect(`/dashboard/reports/${reportId}/edit?saved=1`);
 }
 
-// =========================
-// P0: Status
-// =========================
+// Status
 
 export async function submitReportAction(
   reportId: string
@@ -328,9 +322,7 @@ export async function reopenReportToDraftAction(
   }
 }
 
-// =========================
-// Reviews
-// =========================
+// Avaliações
 
 export async function approveReportAction(reportId: string, comment: string) {
   const user = await requireUser();
@@ -344,7 +336,7 @@ export async function approveReportAction(reportId: string, comment: string) {
 }
 
 /**
- * P3.1: Consultor emite recomendação de aprovação SEM mudar status.
+ * Consultor emite recomendação de aprovação SEM mudar status.
  */
 export async function recommendApprovalAction(
   reportId: string,
@@ -371,9 +363,7 @@ export async function returnReportAction(reportId: string, comment: string) {
   revalidatePath(`/dashboard/reports`);
 }
 
-// =========================
-// Export (stub)
-// =========================
+// Exportação em PDF (stub; a exportação usada hoje é a página /print)
 
 export async function exportReportToPdfStubAction(
   reportId: string
@@ -433,9 +423,7 @@ export async function exportReportToPdfStubAction(
   }
 }
 
-// =========================
-// P1: Duplicar / Excluir
-// =========================
+// Duplicar / Excluir
 
 export async function duplicateReportAction(
   reportId: string
@@ -485,9 +473,7 @@ export async function deleteReportAction(
   }
 }
 
-// =========================
-// P1: Registro Fotográfico (foto)
-// =========================
+// Registro fotográfico
 
 type PhotoItem = {
   path: string;
@@ -758,9 +744,7 @@ export async function removeReportPhotoAction(
   }
 }
 
-// =========================
-// P1: Anexos (3 blocos)
-// =========================
+// Anexos: recibos, extratos e outros
 
 type AttachmentItem = {
   path: string;

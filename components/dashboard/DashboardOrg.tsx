@@ -27,7 +27,7 @@ export default function DashboardOrg({
   goals = [],
   milestonesSummary,
 }: Props) {
-  // ── KPIs ──
+  // KPIs
   const totalProjetos = projetos.length;
   // "Ativo" = projeto efetivamente aprovado. Enviado/em análise ainda não conta.
   const projetosAtivos = projetos.filter((p) => {
@@ -46,14 +46,14 @@ export default function DashboardOrg({
     (r) => String(r.status ?? "").toUpperCase() === "APPROVED"
   ).length;
 
-  // ── Execução & Metas ──
+  // Execução & Metas
   const pctExecucao = pct(milestonesSummary.done, milestonesSummary.total);
   const pctMetas = pct(goalsSummary.done, goalsSummary.total);
   const metasEmAndamento = goals.filter(
     (g) => String(g.status ?? "").toUpperCase() === "IN_PROGRESS"
   ).length;
 
-  // ── "Próximo relatório" — relatórios que requerem ação, mais recentes primeiro ──
+  // "Próximo relatório": relatórios que pedem ação, mais recentes primeiro
   const relatoriosProximos = relatorios
     .filter((r) => {
       const s = String(r.status ?? "").toUpperCase();
@@ -70,14 +70,14 @@ export default function DashboardOrg({
 
   return (
     <div className="min-w-0 space-y-6 sm:space-y-8">
-      {/* ── Header ── */}
+      {/* Header */}
       <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <h1 className="break-words text-2xl font-bold text-slate-900 sm:text-3xl">
             Bem-vindo(a), {nome}!
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Painel da organização — gerencie seus projetos e relatórios.
+            Seus projetos e relatórios.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -85,18 +85,18 @@ export default function DashboardOrg({
             href="/dashboard/reports"
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-50 sm:w-auto"
           >
-            📄 Meus relatórios
+            Meus relatórios
           </Link>
           <Link
             href="/dashboard/projects/new"
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 sm:w-auto"
           >
-            ➕ Novo projeto
+            + Novo projeto
           </Link>
         </div>
       </section>
 
-      {/* ── Alerta de devolvidos (topo, antes dos KPIs) ── */}
+      {/* Alerta de devolvidos (topo, antes dos KPIs) */}
       {relatoriosDevolvidos > 0 && (
         <section className="rounded-xl border border-rose-200 bg-rose-50 p-4">
           <div className="flex items-start gap-3">
@@ -119,7 +119,7 @@ export default function DashboardOrg({
         </section>
       )}
 
-      {/* ── KPIs — Linha 1 ── */}
+      {/* KPIs de projetos e relatórios */}
       <section className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           title="Projetos ativos"
@@ -144,7 +144,7 @@ export default function DashboardOrg({
         />
       </section>
 
-      {/* ── KPIs — Linha 2: Execução & Metas (P2.4) ── */}
+      {/* KPIs de execução e metas */}
       <section className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
         <div className="rounded-xl border bg-white p-4 shadow-sm sm:p-5">
           <div className="flex items-center justify-between">
@@ -190,10 +190,10 @@ export default function DashboardOrg({
         </div>
       </section>
 
-      {/* ── Metas dos projetos (detalhamento) ── */}
+      {/* Metas dos projetos (detalhamento) */}
       <GoalsBreakdown goals={goals} />
 
-      {/* ── Próximo relatório ── */}
+      {/* Próximo relatório */}
       {relatoriosProximos.length > 0 && (
         <section className="overflow-hidden rounded-xl border bg-white">
           <div className="border-b bg-slate-50 px-4 py-4 sm:px-6">
@@ -241,7 +241,7 @@ export default function DashboardOrg({
         </section>
       )}
 
-      {/* ── Meus projetos ── */}
+      {/* Meus projetos */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="flex flex-col gap-2 border-b bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <h3 className="text-sm font-semibold text-slate-900">

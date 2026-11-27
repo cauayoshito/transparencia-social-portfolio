@@ -13,7 +13,7 @@ type ProjectLike = {
   created_at?: string | null;
   description?: string | null;
   overview_data?: Record<string, unknown> | null;
-  // Campos novos alinhados com PHI (tela 3.png)
+  // Campos estendidos do projeto
   start_date?: string | null;
   end_date?: string | null;
   state_uf?: string | null;
@@ -158,7 +158,6 @@ export default function ProjectOverview({
 
   return (
     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      {/* Header estilo PHI — dark blue */}
       <div className="bg-slate-800 px-4 py-3 text-center text-sm font-semibold text-white sm:px-6">
         Dados cadastrais do projeto
       </div>
@@ -251,7 +250,7 @@ export default function ProjectOverview({
           </div>
         )}
 
-        {/* Público-alvo (checkboxes style do PHI) */}
+        {/* Público-alvo */}
         {audiences.length > 0 && (
           <div className="mt-4">
             <p className="mb-2 text-sm font-medium text-slate-600">

@@ -1,10 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 
-// ============================================================================
-// Service: Dados financeiros do relatório (seções 12-15 do PHI)
-// ============================================================================
+// Dados financeiros do relatório: itens, remanejamentos, recibos e extratos.
 
-// --- Types ---
 
 export type FinancialItem = {
   id: string;
@@ -72,7 +69,7 @@ export type BankStatement = {
   mime_type: string | null;
 };
 
-// --- Financial Items (seção 12) ---
+// Itens financeiros
 
 export async function listFinancialItems(reportId: string): Promise<FinancialItem[]> {
   const supabase = createClient();
@@ -137,7 +134,7 @@ export async function deleteFinancialItem(itemId: string): Promise<void> {
   if (error) throw new Error(`Falha ao excluir item financeiro: ${error.message}`);
 }
 
-// --- Financial Summary ---
+// Resumo financeiro
 
 export async function getFinancialSummary(reportId: string): Promise<FinancialSummary | null> {
   const supabase = createClient();
@@ -175,7 +172,7 @@ export async function upsertFinancialSummary(
   return current;
 }
 
-// --- Reallocations (seção 13) ---
+// Remanejamentos
 
 export async function listReallocations(reportId: string): Promise<Reallocation[]> {
   const supabase = createClient();
@@ -244,7 +241,7 @@ export async function deleteReallocation(itemId: string): Promise<void> {
   if (error) throw new Error(`Falha ao excluir remanejamento: ${error.message}`);
 }
 
-// --- Receipts (seção 14) ---
+// Recibos e notas fiscais
 
 export async function listReceipts(reportId: string): Promise<Receipt[]> {
   const supabase = createClient();
@@ -315,7 +312,7 @@ export async function deleteReceipt(itemId: string): Promise<void> {
   if (error) throw new Error(`Falha ao excluir recibo: ${error.message}`);
 }
 
-// --- Bank Statements (seção 15) ---
+// Extratos bancários
 
 export async function listBankStatements(reportId: string): Promise<BankStatement[]> {
   const supabase = createClient();
@@ -361,7 +358,7 @@ export async function deleteBankStatement(itemId: string): Promise<void> {
   if (error) throw new Error(`Falha ao excluir extrato: ${error.message}`);
 }
 
-// --- Agregação completa para a página de edição ---
+// Agregação completa para a página de edição
 
 export async function getReportFinancialData(reportId: string) {
   const [items, summary, reallocations, receipts, bankStatements] = await Promise.all([
@@ -375,7 +372,7 @@ export async function getReportFinancialData(reportId: string) {
   return { items, summary, reallocations, receipts, bankStatements };
 }
 
-// --- Agregação financeira por PROJETO (para aba Financeiro do projeto) ---
+// Agregação financeira por PROJETO (para aba Financeiro do projeto)
 
 export type ProjectFinancialAggregation = {
   /** Todos os itens financeiros de todos os relatórios do projeto */
@@ -401,8 +398,8 @@ export async function getProjectFinancialAggregation(
   const db = supabase as any;
 
   // Buscar relatórios finalizados do projeto (SUBMITTED ou APPROVED).
-  // DRAFT reports are excluded from the financial aggregation: they are
-  // incomplete and investors should only see committed/reviewed data.
+  // Rascunhos ficam de fora: estão incompletos e o financiador só deve ver
+  // dados já enviados ou revisados.
   const { data: reports, error: repErr } = await db
     .from("reports")
     .select("id, title, period_start, period_end, status")

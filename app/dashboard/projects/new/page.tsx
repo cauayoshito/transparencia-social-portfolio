@@ -189,9 +189,7 @@ function getInitialMetadataByProjectType(projectType: ProjectType) {
   };
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Server action inline — cria o projeto
-// ─────────────────────────────────────────────────────────────────
+// Server action inline que cria o projeto
 async function createProjectAction(formData: FormData) {
   "use server";
 
@@ -269,7 +267,7 @@ async function createProjectAction(formData: FormData) {
   const investorId = linkRow.investor_id as string;
 
   try {
-    // Usar phi_create_project RPC — já aceita investor_id diretamente
+    // A RPC phi_create_project já aceita investor_id direto,
     // sem necessidade de linked_entity_id (campo legado)
     const { data: projectId, error: rpcErr } = await db.rpc(
       "phi_create_project",
@@ -313,9 +311,7 @@ async function createProjectAction(formData: FormData) {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
 // Page component
-// ─────────────────────────────────────────────────────────────────
 export default async function NewProjectPage({ searchParams }: Props) {
   const user = await requireUser();
 
@@ -365,7 +361,7 @@ export default async function NewProjectPage({ searchParams }: Props) {
     id: m.organization_id,
     label:
       (m.organization?.name ?? "Organização sem nome") +
-      " — " +
+      " · " +
       roleLabel(m.role),
   }));
 

@@ -1,5 +1,5 @@
 /**
- * /signup — Tela de seleção de perfil.
+ * /signup: tela de seleção de perfil.
  *
  * O usuário escolhe entre:
  *  - Financiador (signup aberto)

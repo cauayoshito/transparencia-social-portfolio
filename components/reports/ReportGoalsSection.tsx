@@ -58,7 +58,7 @@ export default function ReportGoalsSection({
       </div>
       <p className="px-4 pt-3 text-xs text-slate-600">
         As metas vêm do <strong>projeto</strong>. Lance o{" "}
-        <strong>realizado no período</strong> de cada uma — o acumulado e a %
+        <strong>realizado no período</strong> de cada uma. O acumulado e a %
         são calculados automaticamente.
       </p>
 

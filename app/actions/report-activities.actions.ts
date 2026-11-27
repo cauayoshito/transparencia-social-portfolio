@@ -75,7 +75,7 @@ export async function saveReportActivityAction(formData: FormData) {
     const yearRaw = safeText(formData.get("activity_year"));
     const year = parseInt(yearRaw, 10);
 
-    // Avaliação limitada a 500 caracteres (modelo PHI).
+    // Avaliação limitada a 500 caracteres, como no modelo do cliente.
     const evaluation = safeText(formData.get("evaluation")).slice(0, 500);
 
     await upsertReportActivity(reportId, {

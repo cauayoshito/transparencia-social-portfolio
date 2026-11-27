@@ -41,14 +41,14 @@ export async function createProjectAction(formData: FormData) {
 
     if (!ALLOWED_TYPES.has(projectType)) {
       redirect(
-        `/dashboard/projects/new?error=${enc("Tipo de projeto invalido.")}`
+        `/dashboard/projects/new?error=${enc("Tipo de projeto inválido.")}`
       );
     }
 
     if (!organization_id) {
       redirect(
         `/dashboard/projects/new?error=${enc(
-          "Sem organizacao selecionada. Volte e escolha uma organizacao."
+          "Sem organização selecionada. Volte e escolha uma organização."
         )}`
       );
     }
@@ -56,7 +56,7 @@ export async function createProjectAction(formData: FormData) {
     if (!linkedEntityId) {
       redirect(
         `/dashboard/projects/new?error=${enc(
-          "Selecione um financiador cadastrado da organizacao."
+          "Selecione um financiador cadastrado da organização."
         )}`
       );
     }
@@ -98,7 +98,7 @@ export async function createProjectAction(formData: FormData) {
     const message =
       error instanceof Error && error.message
         ? error.message
-        : "Nao foi possivel criar o projeto agora. Revise o financiador vinculado e tente novamente.";
+        : "Não foi possível criar o projeto agora. Revise o financiador vinculado e tente novamente.";
 
     redirect(`/dashboard/projects/new?error=${enc(message)}`);
   }

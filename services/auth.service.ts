@@ -1,4 +1,3 @@
-// services/auth.service.ts
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 

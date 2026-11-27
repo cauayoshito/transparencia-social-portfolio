@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       body = (await request.json()) as AcceptInviteBody;
     } catch (error) {
       return NextResponse.json(
-        { error: "Nao foi possivel ler os dados do convite.", details: error },
+        { error: "Não foi possível ler os dados do convite.", details: error },
         { status: 400 }
       );
     }
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
     if (!isUuid(token)) {
       return NextResponse.json(
-        { error: "O token informado e invalido." },
+        { error: "O token informado é inválido." },
         { status: 400 }
       );
     }
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Nao foi possivel identificar o e-mail da sua conta. Entre novamente e tente de novo.",
+              "Não foi possível identificar o e-mail da sua conta. Entre novamente e tente de novo.",
             details: message,
           },
           { status: 400 }
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
       if (lower.includes("invalid invite token")) {
         return NextResponse.json(
           {
-            error: "O link de convite e invalido ou foi alterado.",
+            error: "O link de convite é inválido ou foi alterado.",
             details: message,
           },
           { status: 400 }
@@ -142,7 +142,7 @@ export async function POST(request: Request) {
       if (lower.includes("invite already accepted")) {
         return NextResponse.json(
           {
-            error: "Este convite ja foi utilizado.",
+            error: "Este convite já foi utilizado.",
             details: message,
           },
           { status: 400 }
@@ -151,7 +151,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         {
-          error: "Nao foi possivel aceitar o convite agora.",
+          error: "Não foi possível aceitar o convite agora.",
           details: message,
         },
         { status: 500 }
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "O convite foi processado, mas nao retornou os dados esperados.",
+            "O convite foi processado, mas não retornou os dados esperados.",
         },
         { status: 500 }
       );

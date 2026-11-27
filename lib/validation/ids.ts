@@ -15,13 +15,13 @@ export function readRequiredString(formData: FormData, key: string): string {
 export function readAndValidateProjectId(formData: FormData): string {
   const id = readRequiredString(formData, "project_id");
   if (!isValidUuid(id))
-    throw new Error("Project ID invalido: formato UUID esperado.");
+    throw new Error("Project ID inválido: formato UUID esperado.");
   return id;
 }
 
 export function readAndValidateReportId(formData: FormData): string {
   const id = readRequiredString(formData, "report_id");
   if (!isValidUuid(id))
-    throw new Error("Report ID invalido: formato UUID esperado.");
+    throw new Error("Report ID inválido: formato UUID esperado.");
   return id;
 }

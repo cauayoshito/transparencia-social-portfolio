@@ -177,7 +177,7 @@ export async function revokeInstitutionalEntityInvite(
 
   if (authError || !user) {
     throw serviceError(
-      "Usuario nao autenticado",
+      "Usuário não autenticado",
       authError ?? "Sem user",
       "auth.getUser"
     );
@@ -207,6 +207,6 @@ export async function revokeInstitutionalEntityInvite(
   }
 
   if (!data?.id) {
-    throw new Error("Convite pendente nao encontrado para revogacao.");
+    throw new Error("Convite pendente não encontrado para revogação.");
   }
 }
