@@ -103,7 +103,7 @@ export default async function ReportDetailPage({ params }: Props) {
   // Verificar se projeto tem consultor ativo
   const hasConsultant = await projectHasActiveConsultant(report.project_id);
 
-  // ===== Permissões por perfil =====
+  // Permissões por perfil
 
   // ORG: cria, edita (DRAFT/RETURNED), envia, reabe (RETURNED)
   const canEdit =
@@ -197,14 +197,14 @@ export default async function ReportDetailPage({ params }: Props) {
             target="_blank"
             className="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
-            🖨️ Exportar PDF
+            Exportar PDF
           </Link>
 
           <a
             href={`/dashboard/reports/${reportId}/excel`}
             className="rounded border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-100"
           >
-            📊 Gerar Excel
+            Gerar Excel
           </a>
 
           {canEdit && (
@@ -238,7 +238,7 @@ export default async function ReportDetailPage({ params }: Props) {
             </form>
           )}
 
-          {/* Botões de aprovar/devolver — CONSULTOR ou INVESTOR conforme regra */}
+          {/* Aprovar/devolver: consultor, se houver; senão, financiador */}
           {canReview && (
             <ReviewReportButtons
               reportId={reportId}
@@ -277,7 +277,7 @@ export default async function ReportDetailPage({ params }: Props) {
         </div>
       )}
 
-      {/* Comentário do avaliador — visível quando devolvido ou aprovado */}
+      {/* Comentário do avaliador, visível quando devolvido ou aprovado */}
       {hasReviewComment && (status === "RETURNED" || status === "APPROVED") && (
         <div
           className={[
@@ -423,7 +423,7 @@ export default async function ReportDetailPage({ params }: Props) {
         )}
       </section>
 
-      {/* Conteúdo do relatório — campos narrativos preenchidos pela ORG */}
+      {/* Campos narrativos preenchidos pela ORG */}
       {contentEntries.length > 0 && (
         <section className="rounded-xl border bg-white p-4">
           <h2 className="font-semibold text-slate-900">Conteúdo do relatório</h2>
@@ -449,7 +449,7 @@ export default async function ReportDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* Dados financeiros — itens do planejamento financeiro */}
+      {/* Itens do planejamento financeiro */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 sm:px-6">
           <h2 className="font-semibold text-slate-900">Dados financeiros</h2>

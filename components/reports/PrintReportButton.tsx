@@ -2,8 +2,8 @@
 
 /**
  * Barra de ações da página de impressão do relatório.
- * "Exportar PDF" abre o diálogo de impressão do navegador — o usuário
- * escolhe "Salvar como PDF" (mesmo fluxo do botão Imprimir do PHI).
+ * "Exportar PDF" abre o diálogo de impressão do navegador e o usuário
+ * escolhe "Salvar como PDF". Evita gerar PDF no servidor.
  * Oculta na impressão via classe print:hidden.
  */
 export default function PrintReportButton() {
@@ -21,7 +21,7 @@ export default function PrintReportButton() {
         onClick={() => window.print()}
         className="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
       >
-        🖨️ Exportar PDF / Imprimir
+        Exportar PDF / Imprimir
       </button>
     </div>
   );

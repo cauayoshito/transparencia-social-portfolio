@@ -55,7 +55,7 @@ export async function changeProjectStatusAction(formData: FormData) {
     });
   }
 
-  // P0: Validação de permissão por perfil
+  // Validação de permissão por perfil
   const user = await requireUser();
   const ctx = await getUserContext(user.id);
   const role = getPrimaryRole(ctx);

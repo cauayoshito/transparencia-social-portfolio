@@ -50,14 +50,14 @@
 ### Segurança
 - Row Level Security (RLS) no Supabase em todas as tabelas
 - Middleware de autenticação protegendo rotas do dashboard
-- Service Role isolado em server actions — nunca exposto ao cliente
+- Service role usado só no servidor, nunca exposto ao cliente
 - 20+ migrations documentando evolução incremental do schema
 
 ## Stack
 
 | Camada | Tecnologia |
 |--------|-----------|
-| Framework | Next.js 14 — App Router, Server Components, Server Actions |
+| Framework | Next.js 14 (App Router, Server Components, Server Actions) |
 | Linguagem | TypeScript |
 | Backend | Supabase (PostgreSQL, Auth, Storage) |
 | Estilo | Tailwind CSS |
@@ -84,7 +84,7 @@ components/
 └── ui/                   # Componentes reutilizáveis
 
 services/                 # Camada de acesso ao banco (por domínio)
-supabase/migrations/      # 20+ migrations — histórico completo do schema
+supabase/migrations/      # 31 migrations incrementais do schema
 lib/supabase/             # Clients: browser, server, admin (service role)
 types/                    # Types TypeScript compartilhados
 ```

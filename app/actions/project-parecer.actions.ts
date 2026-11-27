@@ -42,7 +42,7 @@ function getCurrentMonthPeriod() {
 }
 
 /**
- * BLOCO 2.1 — Consultor emite parecer no projeto (Aprovado / Reprovado /
+ * Consultor emite parecer no projeto (Aprovado / Reprovado /
  * Solicitar Ajuste) com observação livre. Ao enviar, gera um relatório
  * PENDENTE (DRAFT) vinculado ao projeto, visível para a Organização Social.
  */

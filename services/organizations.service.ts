@@ -4,7 +4,7 @@ export type Organization = {
   id: string;
   name: string | null;
 
-  // Legado/atual: vamos tratar como tax_id
+  // Campo legado, tratado como tax_id
   document: string | null;
   tax_id_type: string | null;
 

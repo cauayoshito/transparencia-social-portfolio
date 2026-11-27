@@ -46,7 +46,7 @@ async function requireProjectEditableByUser(projectId: string, userId: string) {
   return project;
 }
 
-// ── Cronograma ──
+// Cronograma
 
 export async function saveScheduleItemAction(formData: FormData) {
   const projectId = safeText(formData.get("project_id"));
@@ -101,7 +101,7 @@ export async function deleteScheduleItemAction(formData: FormData) {
   }
 }
 
-// ── Contrapartidas ──
+// Contrapartidas
 
 export async function saveCounterpartAction(formData: FormData) {
   const projectId = safeText(formData.get("project_id"));

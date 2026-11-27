@@ -6,18 +6,12 @@ type AutosaveResult = { ok: boolean; error?: string };
 type SaveState = "idle" | "saving" | "saved";
 
 /**
- * UnsavedChangesGuard
+ * Avisa o usuário antes de sair da página com alterações não salvas.
  *
- * Monitors form inputs inside the container and warns the user
- * before they navigate away with unsaved changes.
- *
- * Works by:
- * 1. Listening for `input` / `change` events inside the wrapper
- * 2. Tracking "dirty" state (any change since last reset)
- * 3. Intercepting `beforeunload` (browser tab close / refresh)
- * 4. Intercepting clicks on navigation links (tab links within the project)
- *
- * Resets dirty state when a form is submitted (captures `submit` event).
+ * Escuta `input` e `change` dentro do container e marca o estado como "sujo".
+ * Intercepta `beforeunload` (fechar ou recarregar a aba) e os cliques nos
+ * links de aba do projeto, que trocam de aba sem passar pelo formulário.
+ * O estado volta a limpo quando um formulário é enviado.
  *
  * Autosave (opcional):
  * - Se `autosaveAction` for fornecido, alterações dentro do form que casa com
@@ -46,12 +40,10 @@ export default function UnsavedChangesGuard({
   const savedHideRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastSavedRef = useRef<string | null>(null);
 
-  // Mark dirty on any input change
   const handleChange = useCallback(() => {
     dirtyRef.current = true;
   }, []);
 
-  // Reset on form submit
   const handleSubmit = useCallback(() => {
     dirtyRef.current = false;
   }, []);
@@ -89,7 +81,6 @@ export default function UnsavedChangesGuard({
     }
   }, [autosaveAction, autosaveFormSelector]);
 
-  // Intercept beforeunload
   useEffect(() => {
     function onBeforeUnload(e: BeforeUnloadEvent) {
       if (dirtyRef.current) {
@@ -102,7 +93,6 @@ export default function UnsavedChangesGuard({
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, []);
 
-  // Listen for input/change/submit inside container
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -137,7 +127,6 @@ export default function UnsavedChangesGuard({
     autosaveDelay,
   ]);
 
-  // Limpa timers ao desmontar
   useEffect(() => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -145,7 +134,6 @@ export default function UnsavedChangesGuard({
     };
   }, []);
 
-  // Intercept tab link clicks
   useEffect(() => {
     function onClick(e: MouseEvent) {
       if (!dirtyRef.current) return;

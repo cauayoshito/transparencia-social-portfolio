@@ -31,15 +31,15 @@ export async function logAction(
   const normalizedEntityId = entityId.trim();
   const normalizedActorUserId = actorUserId.trim();
   if (!normalizedAction || !normalizedEntityType || !normalizedEntityId || !normalizedActorUserId) {
-    return onFailure("Falha ao registrar auditoria: action, entityType, entityId e actorUserId sao obrigatorios.");
+    return onFailure("Falha ao registrar auditoria: action, entityType, entityId e actorUserId são obrigatórios.");
   }
 
   if (!isUuidLike(normalizedEntityId)) {
-    return onFailure(`Falha ao registrar auditoria: entityId invalido (${normalizedEntityId}).`);
+    return onFailure(`Falha ao registrar auditoria: entityId inválido (${normalizedEntityId}).`);
   }
 
   if (!isUuidLike(normalizedActorUserId)) {
-    return onFailure(`Falha ao registrar auditoria: actorUserId invalido (${normalizedActorUserId}).`);
+    return onFailure(`Falha ao registrar auditoria: actorUserId inválido (${normalizedActorUserId}).`);
   }
 
   const supabase = createClient() as any;

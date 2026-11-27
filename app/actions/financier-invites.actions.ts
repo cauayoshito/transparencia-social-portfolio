@@ -17,9 +17,7 @@ function enc(v: string) {
   return encodeURIComponent(v);
 }
 
-// ─────────────────────────────────────────────────────────────────
 // INVESTOR: criar convite para organização
-// ─────────────────────────────────────────────────────────────────
 export async function inviteOrganizationAction(formData: FormData) {
   const user = await requireUser();
   const ctx = await getUserContext(user.id);
@@ -77,9 +75,7 @@ export async function inviteOrganizationAction(formData: FormData) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────
 // INVESTOR: revogar convite pendente
-// ─────────────────────────────────────────────────────────────────
 export async function revokeInviteAction(formData: FormData) {
   const user = await requireUser();
   const ctx = await getUserContext(user.id);
@@ -105,9 +101,7 @@ export async function revokeInviteAction(formData: FormData) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────
 // INVESTOR: reenviar convite (revoga o antigo + cria novo token)
-// ─────────────────────────────────────────────────────────────────
 export async function resendInviteAction(formData: FormData) {
   const user = await requireUser();
   const ctx = await getUserContext(user.id);
@@ -144,11 +138,9 @@ export async function resendInviteAction(formData: FormData) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────
-// ORG: aceitar convite — cria conta completa (auth + org + link)
+// ORG: aceitar convite. Cria a conta completa (auth + org + link)
 // Chamado pelo formulário em /accept-financier-invite
 // Não exige requireUser() pois o usuário ainda não existe
-// ─────────────────────────────────────────────────────────────────
 export async function acceptFinancierInviteAction(formData: FormData) {
   const token = String(formData.get("token") ?? "").trim();
   const orgName = String(formData.get("org_name") ?? "").trim();
@@ -204,7 +196,7 @@ export async function acceptFinancierInviteAction(formData: FormData) {
     );
   }
 
-  // 2. Criar auth user (confirmação automática — sem e-mail de verificação)
+  // 2. Criar auth user (confirmado na criação, sem e-mail de verificação)
   const { data: authData, error: signUpError } =
     await adminDb.auth.admin.createUser({
       email,

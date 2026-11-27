@@ -218,7 +218,7 @@ export default function ProjectDocuments({ projectId, projectType }: Props) {
         {requiredDocs && (
           <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
             <p className="mb-2 text-sm font-semibold text-blue-900">
-              Documentação exigida —{" "}
+              Documentação exigida:{" "}
               {typeKey === "RECURSOS_PUBLICOS"
                 ? "Recursos Públicos"
                 : "Recursos Próprios"}
@@ -234,7 +234,7 @@ export default function ProjectDocuments({ projectId, projectType }: Props) {
                     className={sent ? "text-emerald-700" : "text-blue-800"}
                   >
                     {sent ? "✓" : "○"} {req.label}
-                    {sent ? " — enviado" : " — pendente"}
+                    {sent ? " (enviado)" : " (pendente)"}
                   </li>
                 );
               })}

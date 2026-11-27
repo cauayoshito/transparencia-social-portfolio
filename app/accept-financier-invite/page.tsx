@@ -38,7 +38,6 @@ export default async function AcceptFinancierInvitePage({ searchParams }: Props)
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
       <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
-        {/* Logo / Brand */}
         <div className="mb-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Transparência Social
@@ -48,7 +47,6 @@ export default async function AcceptFinancierInvitePage({ searchParams }: Props)
           </h1>
         </div>
 
-        {/* Erro */}
         {error && (
           <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
             {error}
@@ -102,7 +100,6 @@ export default async function AcceptFinancierInvitePage({ searchParams }: Props)
             <form action={acceptFinancierInviteAction} className="space-y-4">
               <input type="hidden" name="token" value={token} />
 
-              {/* Nome completo */}
               <div>
                 <label className="block text-sm font-medium text-slate-700">
                   Seu nome completo *
@@ -115,7 +112,6 @@ export default async function AcceptFinancierInvitePage({ searchParams }: Props)
                 />
               </div>
 
-              {/* E-mail */}
               <div>
                 <label className="block text-sm font-medium text-slate-700">
                   Seu e-mail *
@@ -133,7 +129,6 @@ export default async function AcceptFinancierInvitePage({ searchParams }: Props)
                 </p>
               </div>
 
-              {/* Senha */}
               <div>
                 <label className="block text-sm font-medium text-slate-700">
                   Senha *
@@ -148,7 +143,6 @@ export default async function AcceptFinancierInvitePage({ searchParams }: Props)
                 />
               </div>
 
-              {/* Nome da organização */}
               <div>
                 <label className="block text-sm font-medium text-slate-700">
                   Nome da organização *

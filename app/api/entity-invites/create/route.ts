@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       body = (await request.json()) as CreateInviteBody;
     } catch (error) {
       return NextResponse.json(
-        { error: "Nao foi possivel ler os dados do convite.", details: error },
+        { error: "Não foi possível ler os dados do convite.", details: error },
         { status: 400 }
       );
     }
@@ -53,28 +53,28 @@ export async function POST(request: Request) {
 
     if (!entityId || !email) {
       return NextResponse.json(
-        { error: "Preencha os campos obrigatorios: entidade e e-mail." },
+        { error: "Preencha os campos obrigatórios: entidade e e-mail." },
         { status: 400 }
       );
     }
 
     if (!isUuid(entityId)) {
       return NextResponse.json(
-        { error: "A entidade informada e invalida." },
+        { error: "A entidade informada é inválida." },
         { status: 400 }
       );
     }
 
     if (!isEmail(email)) {
       return NextResponse.json(
-        { error: "Informe um e-mail valido para gerar o convite." },
+        { error: "Informe um e-mail válido para gerar o convite." },
         { status: 400 }
       );
     }
 
     if (role !== "ENTITY_ADMIN" && role !== "ENTITY_MEMBER") {
       return NextResponse.json(
-        { error: "O papel informado para o convite e invalido." },
+        { error: "O papel informado para o convite é inválido." },
         { status: 400 }
       );
     }
@@ -134,7 +134,7 @@ export async function POST(request: Request) {
       if (lower.includes("not allowed")) {
         return NextResponse.json(
           {
-            error: "Voce nao tem permissao para convidar membros nesta entidade.",
+            error: "Você não tem permissão para convidar membros nesta entidade.",
             details: message,
           },
           { status: 403 }
@@ -144,7 +144,7 @@ export async function POST(request: Request) {
       if (lower.includes("already linked")) {
         return NextResponse.json(
           {
-            error: "Este e-mail ja possui vinculo ativo com a entidade.",
+            error: "Este e-mail já possui vínculo ativo com a entidade.",
             details: message,
           },
           { status: 400 }
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         {
-          error: "Nao foi possivel gerar o convite agora.",
+          error: "Não foi possível gerar o convite agora.",
           details: message,
         },
         { status: 500 }
@@ -175,7 +175,7 @@ export async function POST(request: Request) {
 
     if (!payload) {
       return NextResponse.json(
-        { error: "O convite foi criado, mas nao retornou os dados esperados." },
+        { error: "O convite foi criado, mas não retornou os dados esperados." },
         { status: 500 }
       );
     }

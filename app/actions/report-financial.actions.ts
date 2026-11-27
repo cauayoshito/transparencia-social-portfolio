@@ -38,19 +38,16 @@ function editUrl(reportId: string, query = "") {
   return `/dashboard/reports/${reportId}/edit${query}`;
 }
 
-// ============================================================================
-// FIX: Verificação centralizada de acesso e status DRAFT
+// Verificação centralizada de acesso e status
 // Todas as ações financeiras DEVEM verificar:
 //   1. Usuário autenticado (requireUser)
 //   2. Usuário tem acesso ao projeto do relatório
-//   3. Relatório está em status DRAFT
-// ============================================================================
+//   3. Relatório está em DRAFT ou RETURNED
 
 async function requireReportDraftAccess(reportId: string, userId: string) {
   const supabase = createClient();
   const db = supabase as any;
 
-  // Buscar relatório
   const { data: report, error: repErr } = await db
     .from("reports")
     .select("id, project_id, status")
@@ -77,9 +74,7 @@ async function requireReportDraftAccess(reportId: string, userId: string) {
   return { report, project };
 }
 
-// ============================================================================
-// Seção 12: Itens financeiros
-// ============================================================================
+// Itens financeiros
 
 export async function saveFinancialItemAction(formData: FormData) {
   const reportId = String(formData.get("report_id") ?? "").trim();
@@ -116,7 +111,7 @@ export async function saveFinancialItemAction(formData: FormData) {
  * Lança o gasto no período de um item do ORÇAMENTO DO PROJETO no relatório.
  * O relatório puxa os itens do orçamento; a organização preenche apenas o
  * gasto. Grava (upsert) em report_financial_items vinculado ao item do
- * orçamento — assim o resumo financeiro (VIEW) recalcula automaticamente.
+ * orçamento. Assim a VIEW do resumo financeiro recalcula sozinha.
  */
 export async function saveBudgetExecutionAction(formData: FormData) {
   const reportId = String(formData.get("report_id") ?? "").trim();
@@ -168,7 +163,7 @@ export async function deleteFinancialItemAction(formData: FormData) {
     const user = await requireUser();
     await requireReportDraftAccess(reportId, user.id);
 
-    // FIX: Verificar que o item pertence ao relatório informado
+    // Verificar que o item pertence ao relatório informado
     const supabase = createClient();
     const { data: item } = await (supabase as any)
       .from("report_financial_items")
@@ -189,9 +184,7 @@ export async function deleteFinancialItemAction(formData: FormData) {
   }
 }
 
-// ============================================================================
 // Resumo financeiro
-// ============================================================================
 
 /**
  * @deprecated O resumo financeiro agora é uma VIEW calculada automaticamente
@@ -212,9 +205,7 @@ export async function saveFinancialSummaryAction(formData: FormData) {
   );
 }
 
-// ============================================================================
-// Seção 13: Remanejamentos
-// ============================================================================
+// Remanejamentos
 
 export async function saveReallocationAction(formData: FormData) {
   const reportId = String(formData.get("report_id") ?? "").trim();
@@ -257,7 +248,7 @@ export async function deleteReallocationAction(formData: FormData) {
     const user = await requireUser();
     await requireReportDraftAccess(reportId, user.id);
 
-    // FIX: Verificar que o item pertence ao relatório
+    // Verificar que o item pertence ao relatório
     const supabase = createClient();
     const { data: item } = await (supabase as any)
       .from("report_reallocations")
@@ -278,13 +269,9 @@ export async function deleteReallocationAction(formData: FormData) {
   }
 }
 
-// ============================================================================
-// Seção 14: Recibos / Notas fiscais
-// ============================================================================
+// Recibos e notas fiscais
 
-// ============================================================================
 // Repasse do recurso lançado no relatório (valor, data, tipo)
-// ============================================================================
 
 export async function saveReportTransferAction(formData: FormData) {
   const reportId = String(formData.get("report_id") ?? "").trim();
@@ -353,7 +340,6 @@ export async function saveReceiptAction(formData: FormData) {
 
     const itemId = String(formData.get("item_id") ?? "").trim() || undefined;
 
-    // Handle file upload if present
     let filePath: string | null = null;
     let fileName: string | null = null;
     let fileSize: number | null = null;
@@ -414,7 +400,7 @@ export async function deleteReceiptAction(formData: FormData) {
     const user = await requireUser();
     await requireReportDraftAccess(reportId, user.id);
 
-    // FIX: Verificar ownership e limpar arquivo do Storage
+    // Verificar ownership e limpar arquivo do Storage
     const supabase = createClient();
     const { data: item } = await (supabase as any)
       .from("report_receipts")
@@ -426,7 +412,6 @@ export async function deleteReceiptAction(formData: FormData) {
       return go(`?err=${encodeURIComponent("Recibo não pertence a este relatório.")}`);
     }
 
-    // Limpar arquivo do Storage se existir
     if (item.file_path) {
       await supabase.storage.from("reports").remove([item.file_path]);
     }
@@ -440,9 +425,7 @@ export async function deleteReceiptAction(formData: FormData) {
   }
 }
 
-// ============================================================================
-// Seção 15: Extratos bancários
-// ============================================================================
+// Extratos bancários
 
 export async function saveBankStatementAction(formData: FormData) {
   const reportId = String(formData.get("report_id") ?? "").trim();
@@ -502,7 +485,7 @@ export async function deleteBankStatementAction(formData: FormData) {
     const user = await requireUser();
     await requireReportDraftAccess(reportId, user.id);
 
-    // FIX: Verificar ownership e limpar arquivo do Storage
+    // Verificar ownership e limpar arquivo do Storage
     const supabase = createClient();
     const { data: item } = await (supabase as any)
       .from("report_bank_statements")
@@ -514,7 +497,6 @@ export async function deleteBankStatementAction(formData: FormData) {
       return go(`?err=${encodeURIComponent("Extrato não pertence a este relatório.")}`);
     }
 
-    // Limpar arquivo do Storage se existir
     if (item.file_path) {
       await supabase.storage.from("reports").remove([item.file_path]);
     }

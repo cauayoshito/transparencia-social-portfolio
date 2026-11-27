@@ -90,7 +90,7 @@ export default function InviteEntityMemberButton({
       const data = (await response.json()) as InviteResponse;
 
       if (!response.ok) {
-        setError(data.error || "Nao foi possivel criar o convite.");
+        setError(data.error || "Não foi possível criar o convite.");
         return;
       }
 
@@ -133,7 +133,7 @@ export default function InviteEntityMemberButton({
                   Convidar para entidade
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Gere um link para formalizar o vinculo com
+                  Gere um link para formalizar o vínculo com
                   {entityName ? ` ${entityName}` : " esta entidade"}.
                 </p>
               </div>
@@ -153,7 +153,7 @@ export default function InviteEntityMemberButton({
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="text-sm md:col-span-2">
-                      E-mail do usuario
+                      E-mail do usuário
                       <input
                         type="email"
                         value={email}
@@ -269,7 +269,7 @@ export default function InviteEntityMemberButton({
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="text-xs text-slate-500">
-                      Nao ha envio automatico de e-mail nesta fase.
+                      Não há envio automático de e-mail nesta fase.
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">

@@ -2,7 +2,7 @@
  * Acompanhamento de atividades do relatório.
  *
  * PUXA os marcos do cronograma do projeto (project_milestones). A organização
- * NÃO redigita as atividades — apenas avalia cada uma: execução (lista
+ * não redigita as atividades, só avalia cada uma: execução (lista
  * suspensa) + avaliação (texto). Espelha o comportamento das Contrapartidas.
  */
 
@@ -45,7 +45,7 @@ function periodo(m: MilestoneLite) {
   };
   const a = fmt(m.starts_at);
   const b = fmt(m.ends_at);
-  if (a && b) return `${a} — ${b}`;
+  if (a && b) return `${a} a ${b}`;
   return a || b || "";
 }
 
@@ -144,7 +144,7 @@ export default function ReportActivitiesSection({
                       {review?.execution ?? "Não avaliada"}
                     </span>
                     {review?.evaluation && (
-                      <span className="text-slate-600"> — {review.evaluation}</span>
+                      <span className="text-slate-600">: {review.evaluation}</span>
                     )}
                   </div>
                 )}

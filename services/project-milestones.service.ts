@@ -108,7 +108,7 @@ async function requireAuthenticatedUserId(userId?: string) {
 
   if (error || !user) {
     throw serviceError(
-      "Usuario nao autenticado",
+      "Usuário não autenticado",
       error ?? "Sem user",
       "auth.getUser"
     );
@@ -172,7 +172,7 @@ async function getNextSortOrder(projectId: string, supabase: any) {
 
   if (error) {
     throw serviceError(
-      "Falha ao calcular a ordenacao do marco",
+      "Falha ao calcular a ordenação do marco",
       error,
       "project_milestones.nextSortOrder"
     );
@@ -184,7 +184,7 @@ async function getNextSortOrder(projectId: string, supabase: any) {
 
 function validateDateRange(startsAt: string | null, endsAt: string | null) {
   if (startsAt && endsAt && startsAt > endsAt) {
-    throw new Error("A data de inicio nao pode ser maior que a data de fim.");
+    throw new Error("A data de início não pode ser maior que a data de fim.");
   }
 }
 
@@ -199,7 +199,7 @@ async function resolveGoalId(
   const goal = await getGoalContext(safeGoalId, supabase);
 
   if (!goal || goal.project_id !== projectId) {
-    throw new Error("A meta selecionada nao pertence a este projeto.");
+    throw new Error("A meta selecionada não pertence a este projeto.");
   }
 
   return goal.id;
@@ -218,7 +218,7 @@ export async function listProjectMilestones(
 
   if (!project) {
     throw new Error(
-      "Projeto nao encontrado ou indisponivel para este usuario."
+      "Projeto não encontrado ou indisponível para este usuário."
     );
   }
 
@@ -254,11 +254,11 @@ export async function createProjectMilestone(
   const status = normalizeMilestoneStatus(payload.status) ?? "PLANNED";
 
   if (!projectId) {
-    throw new Error("Nao foi possivel identificar o projeto do marco.");
+    throw new Error("Não foi possível identificar o projeto do marco.");
   }
 
   if (!title) {
-    throw new Error("Informe o titulo do marco.");
+    throw new Error("Informe o título do marco.");
   }
 
   validateDateRange(startsAt, endsAt);
@@ -267,7 +267,7 @@ export async function createProjectMilestone(
 
   if (!project) {
     throw new Error(
-      "Projeto nao encontrado ou indisponivel para este usuario."
+      "Projeto não encontrado ou indisponível para este usuário."
     );
   }
 
@@ -323,15 +323,15 @@ export async function updateProjectMilestone(
   const status = normalizeMilestoneStatus(payload.status);
 
   if (!safeMilestoneId || !safeProjectId) {
-    throw new Error("Nao foi possivel identificar o marco selecionado.");
+    throw new Error("Não foi possível identificar o marco selecionado.");
   }
 
   if (!title) {
-    throw new Error("Informe o titulo do marco.");
+    throw new Error("Informe o título do marco.");
   }
 
   if (!status) {
-    throw new Error("Selecione um status valido para o marco.");
+    throw new Error("Selecione um status válido para o marco.");
   }
 
   validateDateRange(startsAt, endsAt);
@@ -340,7 +340,7 @@ export async function updateProjectMilestone(
 
   if (!project) {
     throw new Error(
-      "Projeto nao encontrado ou indisponivel para este usuario."
+      "Projeto não encontrado ou indisponível para este usuário."
     );
   }
 
@@ -387,14 +387,14 @@ export async function deleteProjectMilestone(
   const safeProjectId = String(projectId ?? "").trim();
 
   if (!safeMilestoneId || !safeProjectId) {
-    throw new Error("Nao foi possivel identificar o marco selecionado.");
+    throw new Error("Não foi possível identificar o marco selecionado.");
   }
 
   const project = await getProjectContext(safeProjectId, supabase);
 
   if (!project) {
     throw new Error(
-      "Projeto nao encontrado ou indisponivel para este usuario."
+      "Projeto não encontrado ou indisponível para este usuário."
     );
   }
 

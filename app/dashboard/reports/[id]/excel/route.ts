@@ -1,8 +1,8 @@
 /**
  * GET /dashboard/reports/[id]/excel
  *
- * Gera o relatório completo em .xlsx (equivalente ao "Gerar Excel" do
- * protótipo PHI), com uma aba por seção — os mesmos dados do export em PDF:
+ * Gera o relatório completo em .xlsx, com uma aba por seção e os mesmos
+ * dados do export em PDF:
  *
  *   Dados do Projeto · Atividades · Financeiro · Remanejamento
  *   Recibos · Extratos · Conteúdo
@@ -78,7 +78,7 @@ function addSheet(wb: XLSX.WorkBook, name: string, rows: unknown[][]) {
 }
 
 function sanitizeFileName(value: string) {
-  // Remove marcas de acentuação combinantes (U+0300–U+036F) por code point,
+  // Remove marcas de acentuação combinantes (U+0300 a U+036F) por code point,
   // evitando caracteres não-ASCII no código-fonte.
   const noAccents = value
     .normalize("NFD")
@@ -173,9 +173,9 @@ export async function GET(
 
   const wb = XLSX.utils.book_new();
 
-  // ── Dados do Projeto ──
+  // Dados do Projeto
   addSheet(wb, "Dados do Projeto", [
-    ["Relatório de Atividades — Prestação de Contas"],
+    ["Relatório de Atividades: Prestação de Contas"],
     [],
     ["Organização", text(orgName, "-")],
     ["Projeto", text(projectTitle, "-")],
@@ -246,7 +246,7 @@ export async function GET(
     ["Documento gerado em", formatDate(new Date().toISOString())],
   ]);
 
-  // ── Contrapartidas (INCENTIVADO) ──
+  // Contrapartidas (INCENTIVADO)
   if (isIncentivado) {
     addSheet(wb, "Contrapartidas", [
       ["Contrapartida", "Descrição", "Execução", "Comentário"],
@@ -264,7 +264,7 @@ export async function GET(
     ]);
   }
 
-  // ── Atividades (puxadas do cronograma do projeto) ──
+  // Atividades (puxadas do cronograma do projeto)
   const fmtMonth = (v: string | null) => {
     if (!v) return "-";
     const d = new Date(v);
@@ -287,7 +287,7 @@ export async function GET(
       : [["Nenhuma atividade no cronograma do projeto.", "", "", ""]]),
   ]);
 
-  // ── Indicadores e metas ──
+  // Indicadores e metas
   const projectGoals = await listProjectGoals(String(report.project_id)).catch(
     () => [],
   );
@@ -336,7 +336,7 @@ export async function GET(
       : [["Nenhuma meta cadastrada no projeto.", "", "", "", "", "", ""]]),
   ]);
 
-  // ── Financeiro (orçamento do projeto + gasto = soma dos recibos) ──
+  // Financeiro (orçamento do projeto + gasto = soma dos recibos)
   const { getProjectBudgetSnapshot } = await import(
     "@/services/project-budget.service"
   );
@@ -374,7 +374,7 @@ export async function GET(
     ["Saldo em conta", num(summary?.account_balance)],
   ]);
 
-  // ── Repasse do recurso ──
+  // Repasse do recurso
   const { data: transfersData } = await createClient()
     .from("report_transfers" as any)
     .select("amount, transfer_date, transfer_type")
@@ -390,7 +390,7 @@ export async function GET(
       : [["Nenhum repasse lançado.", "", ""]]),
   ]);
 
-  // ── Remanejamento ──
+  // Remanejamento
   addSheet(wb, "Remanejamento", [
     [
       "Tipo Investimento",
@@ -412,7 +412,7 @@ export async function GET(
       : [["Nenhum remanejamento cadastrado.", "", "", "", "", ""]]),
   ]);
 
-  // ── Recibos ──
+  // Recibos
   addSheet(wb, "Recibos", [
     [
       "Item Planejamento",
@@ -434,7 +434,7 @@ export async function GET(
       : [["Nenhum recibo cadastrado.", "", "", "", "", ""]]),
   ]);
 
-  // ── Extratos ──
+  // Extratos
   addSheet(wb, "Extratos", [
     ["Extrato", "Status", "Arquivo"],
     ...(bankStatements.length
@@ -446,7 +446,7 @@ export async function GET(
       : [["Nenhum extrato bancário enviado.", "", ""]]),
   ]);
 
-  // ── Conteúdo do relatório (template) ──
+  // Conteúdo do relatório (template)
   const contentRows: unknown[][] = [["Seção", "Campo", "Resposta"]];
   const sections = (templateData?.sections as any[]) ?? [];
   if (sections.length) {

@@ -31,7 +31,7 @@ export default function DashboardInvestor({
   milestonesSummary,
   organizacoes,
 }: Props) {
-  // ── Relatórios ──
+  // Relatórios
   const totalRelatorios = relatorios.length;
   const relatoriosAprovados = relatorios.filter(
     (r) => String(r.status ?? "").toUpperCase() === "APPROVED"
@@ -44,28 +44,28 @@ export default function DashboardInvestor({
     (r) => String(r.status ?? "").toUpperCase() === "SUBMITTED"
   ).length;
 
-  // ── Projetos ──
+  // Projetos
   const totalProjetos = projetos.length;
   const projetosAprovados = projetos.filter(
     (p) => String(p.status ?? "").toUpperCase() === "APROVADO"
   ).length;
 
-  // ── Execução & Metas ──
+  // Execução & Metas
   const pctExecucao = pct(milestonesSummary.done, milestonesSummary.total);
   const pctMetas = pct(goalsSummary.done, goalsSummary.total);
   const metasEmAndamento = goals.filter(
     (g) => String(g.status ?? "").toUpperCase() === "IN_PROGRESS"
   ).length;
 
-  // ── Fila de análise ──
+  // Fila de análise
   const filaAnalise = relatorios
     .filter((r) => String(r.status ?? "").toUpperCase() === "SUBMITTED")
     .slice(0, 5);
 
-  // ── Projetos recentes ──
+  // Projetos recentes
   const projetosTop = projetos.slice(0, 5);
 
-  // ── Orgs com contagem de projetos ──
+  // Orgs com contagem de projetos
   const orgComProjetos = organizacoes.map((org) => {
     const qtdProjetos = projetos.filter(
       (p: any) => p.organization_id === org.id
@@ -82,15 +82,14 @@ export default function DashboardInvestor({
 
   return (
     <div className="min-w-0 space-y-6 sm:space-y-8">
-      {/* ── Header ── */}
+      {/* Header */}
       <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <h1 className="break-words text-2xl font-bold text-slate-900 sm:text-3xl">
             Olá, {nome}!
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Painel do financiador — visão consolidada de projetos, organizações
-            e prestação de contas.
+            Projetos, organizações e prestação de contas da sua carteira.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -99,13 +98,13 @@ export default function DashboardInvestor({
               href="/dashboard/reports"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 sm:w-auto"
             >
-              📄 Avaliar relatórios ({relatoriosSubmetidos})
+              Avaliar relatórios ({relatoriosSubmetidos})
             </Link>
           )}
         </div>
       </section>
 
-      {/* ── KPIs — Relatórios ── */}
+      {/* KPIs de relatórios */}
       <section>
         <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
           Relatórios
@@ -135,7 +134,7 @@ export default function DashboardInvestor({
         </div>
       </section>
 
-      {/* ── KPIs — Projetos ── */}
+      {/* KPIs de projetos */}
       <section>
         <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
           Projetos
@@ -158,7 +157,7 @@ export default function DashboardInvestor({
         </div>
       </section>
 
-      {/* ── KPIs — Linha 2: Execução & Metas (Bruno pediu) ── */}
+      {/* KPIs de execução e metas */}
       <section>
         <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
           Execução & Metas
@@ -239,10 +238,10 @@ export default function DashboardInvestor({
         </div>
       </section>
 
-      {/* ── Metas dos projetos (detalhamento) ── */}
+      {/* Metas dos projetos (detalhamento) */}
       <GoalsBreakdown goals={goals} />
 
-      {/* ── Barra de progresso de relatórios ── */}
+      {/* Barra de progresso de relatórios */}
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <h3 className="text-sm font-semibold text-slate-900">
           Distribuição de relatórios
@@ -277,7 +276,7 @@ export default function DashboardInvestor({
         </div>
       </section>
 
-      {/* ── Organizações vinculadas ── */}
+      {/* Organizações vinculadas */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="flex flex-col gap-2 border-b bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
@@ -341,7 +340,7 @@ export default function DashboardInvestor({
         )}
       </section>
 
-      {/* ── Fila de relatórios aguardando análise ── */}
+      {/* Fila de relatórios aguardando análise */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="flex flex-col gap-2 border-b bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <h3 className="text-sm font-semibold text-slate-900">
@@ -390,7 +389,7 @@ export default function DashboardInvestor({
         )}
       </section>
 
-      {/* ── Projetos recentes ── */}
+      {/* Projetos recentes */}
       <section className="overflow-hidden rounded-xl border bg-white">
         <div className="flex flex-col gap-2 border-b bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <h3 className="text-sm font-semibold text-slate-900">

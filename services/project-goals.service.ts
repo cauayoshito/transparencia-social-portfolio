@@ -105,7 +105,7 @@ async function requireAuthenticatedUserId(userId?: string) {
 
   if (error || !user) {
     throw serviceError(
-      "Usuario nao autenticado",
+      "Usuário não autenticado",
       error ?? "Sem user",
       "auth.getUser"
     );
@@ -148,7 +148,7 @@ async function getNextSortOrder(projectId: string, supabase: any) {
 
   if (error) {
     throw serviceError(
-      "Falha ao calcular a ordenacao da meta",
+      "Falha ao calcular a ordenação da meta",
       error,
       "project_goals.nextSortOrder"
     );
@@ -196,17 +196,17 @@ export async function createProjectGoal(
   const status = normalizeGoalStatus(payload.status) ?? "PLANNED";
 
   if (!projectId) {
-    throw new Error("Nao foi possivel identificar o projeto da meta.");
+    throw new Error("Não foi possível identificar o projeto da meta.");
   }
 
   if (!title) {
-    throw new Error("Informe o titulo da meta.");
+    throw new Error("Informe o título da meta.");
   }
 
   const project = await getProjectContext(projectId, supabase);
 
   if (!project) {
-    throw new Error("Projeto nao encontrado ou indisponivel para este usuario.");
+    throw new Error("Projeto não encontrado ou indisponível para este usuário.");
   }
 
   const sortOrder =
@@ -258,21 +258,21 @@ export async function updateProjectGoal(
   const status = normalizeGoalStatus(payload.status);
 
   if (!safeGoalId || !safeProjectId) {
-    throw new Error("Nao foi possivel identificar a meta selecionada.");
+    throw new Error("Não foi possível identificar a meta selecionada.");
   }
 
   if (!title) {
-    throw new Error("Informe o titulo da meta.");
+    throw new Error("Informe o título da meta.");
   }
 
   const project = await getProjectContext(safeProjectId, supabase);
 
   if (!project) {
-    throw new Error("Projeto nao encontrado ou indisponivel para este usuario.");
+    throw new Error("Projeto não encontrado ou indisponível para este usuário.");
   }
 
   if (!status) {
-    throw new Error("Selecione um status valido para a meta.");
+    throw new Error("Selecione um status válido para a meta.");
   }
 
   const parsedSortOrder = parseSortOrder(payload.sort_order);
@@ -318,13 +318,13 @@ export async function deleteProjectGoal(
   const safeProjectId = String(projectId ?? "").trim();
 
   if (!safeGoalId || !safeProjectId) {
-    throw new Error("Nao foi possivel identificar a meta selecionada.");
+    throw new Error("Não foi possível identificar a meta selecionada.");
   }
 
   const project = await getProjectContext(safeProjectId, supabase);
 
   if (!project) {
-    throw new Error("Projeto nao encontrado ou indisponivel para este usuario.");
+    throw new Error("Projeto não encontrado ou indisponível para este usuário.");
   }
 
   const { error } = await supabase

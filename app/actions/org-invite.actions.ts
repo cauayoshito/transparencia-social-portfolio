@@ -134,7 +134,7 @@ export async function getOrgInviteByToken(token: string) {
 }
 
 /**
- * ORG aceita convite — cria organização + membership + ativa vínculo.
+ * ORG aceita o convite: cria organização e membership e ativa o vínculo.
  */
 export async function acceptOrgInviteAction(formData: FormData) {
   const user = await requireUser();

@@ -1,5 +1,5 @@
 /**
- * /signup/financiador — Cadastro de financiador (aberto).
+ * /signup/financiador: cadastro aberto de financiador.
  *
  * Cria: auth user + profile + investor + investor_membership (MASTER).
  */

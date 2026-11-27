@@ -1,7 +1,7 @@
 import type { UserContext } from "@/services/membership.service";
 
 /**
- * Os 3 perfis do sistema PHI.
+ * Os três perfis do sistema.
  * Prioridade de resolução: INVESTOR > CONSULTANT > ORG
  */
 export type PrimaryRole = "INVESTOR" | "CONSULTANT" | "ORG";

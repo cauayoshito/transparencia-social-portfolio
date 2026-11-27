@@ -9,7 +9,7 @@ export async function upsertOrganizationQuestionnaireAction(
   formData: FormData
 ) {
   const orgId = String(formData.get("orgId") ?? "");
-  if (!orgId) redirect("/dashboard/organizations?error=orgId%20invalido");
+  if (!orgId) redirect("/dashboard/organizations?error=orgId%20inv%C3%A1lido");
 
   try {
     await upsertQuestionnaire(orgId, {
@@ -55,7 +55,7 @@ export async function upsertOrganizationQuestionnaireAction(
     if (isRedirectError(error) || isNotFoundError(error)) throw error;
 
     const message =
-      error instanceof Error ? error.message : "Erro no questionario";
+      error instanceof Error ? error.message : "Erro no questionário";
 
     redirect(
       `/dashboard/organizations/${orgId}?error=${encodeURIComponent(

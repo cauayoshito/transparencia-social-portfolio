@@ -16,7 +16,7 @@ type ProjectLike = {
   target_audience?: string[] | null;
 };
 
-// ── Campos específicos por tipo de projeto (formulários do cliente) ──
+// Campos específicos por tipo de projeto (formulários do cliente)
 type ExtraField = {
   key: string;
   label: string;
@@ -83,7 +83,7 @@ type Props = {
   project: ProjectLike;
 };
 
-// Item 6: opções fixas de área de atuação.
+// opções fixas de área de atuação.
 const AREA_OPTIONS = [
   "Educação",
   "Esporte",
@@ -92,7 +92,7 @@ const AREA_OPTIONS = [
   "Outros",
 ];
 
-// Item 5: público-alvo (inclui criança, adolescente, idoso). Chaves alinhadas
+// público-alvo (inclui criança, adolescente, idoso). Chaves alinhadas
 // com as lidas em updateProjectExtendedAction (audience_<chave>).
 const AUDIENCE_OPTIONS: { key: string; label: string }[] = [
   { key: "criancas", label: "Crianças" },
@@ -186,7 +186,7 @@ export default function ProjectOverviewForm({ project }: Props) {
             />
           </label>
 
-          {/* Item 6: Área de atuação com opções fixas */}
+          {/* Área de atuação com opções fixas */}
           <label className="text-sm">
             <span className="mb-1 block font-medium text-slate-600">
               Área de atuação
@@ -221,7 +221,7 @@ export default function ProjectOverviewForm({ project }: Props) {
             />
           </label>
 
-          {/* Item 5: Quantidade de beneficiários — bloco livre */}
+          {/* Quantidade de beneficiários (texto livre) */}
           <label className="text-sm">
             <span className="mb-1 block font-medium text-slate-600">
               Quantidade de beneficiários
@@ -263,7 +263,7 @@ export default function ProjectOverviewForm({ project }: Props) {
           </label>
         </div>
 
-        {/* Item 5: Público-alvo */}
+        {/* Público-alvo */}
         <div>
           <p className="mb-2 text-sm font-medium text-slate-600">Público-alvo</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

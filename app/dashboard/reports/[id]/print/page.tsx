@@ -1,7 +1,7 @@
 /**
- * /dashboard/reports/[id]/print — Versão completa do relatório para
- * exportação em PDF (via impressão do navegador), no formato do documento
- * de prestação de contas do protótipo PHI (4.1):
+ * /dashboard/reports/[id]/print: versão completa do relatório para exportar
+ * em PDF pela impressão do navegador, no formato do documento de prestação
+ * de contas usado pelo cliente:
  *
  *   Sobre a Organização / Dados do projeto
  *   Acompanhamento de atividades
@@ -263,7 +263,7 @@ export default async function ReportPrintPage({ params }: Props) {
             href={`/dashboard/reports/${reportId}/excel`}
             className="rounded border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-100"
           >
-            📊 Gerar Excel
+            Gerar Excel
           </a>
           <PrintReportButton />
         </div>
@@ -273,7 +273,7 @@ export default async function ReportPrintPage({ params }: Props) {
       <header className="rounded border border-slate-300 print:rounded-none">
         <div className="bg-slate-800 px-4 py-3 text-center text-white">
           <p className="text-xs uppercase tracking-wider text-slate-300">
-            Transparência Social — Prestação de Contas
+            Transparência Social · Prestação de Contas
           </p>
           <h2 className="text-lg font-bold">Relatório de Atividades</h2>
         </div>
@@ -720,7 +720,7 @@ export default async function ReportPrintPage({ params }: Props) {
               {bankStatements.map((bs) => (
                 <li key={bs.id}>
                   {bs.label}
-                  {bs.status ? ` — ${bs.status}` : ""}
+                  {bs.status ? ` (${bs.status})` : ""}
                 </li>
               ))}
             </ul>

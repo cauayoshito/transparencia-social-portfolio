@@ -19,7 +19,7 @@ export async function GET() {
     ? await supabase.rpc("is_org_member", { org_id: orgId })
     : { data: null, error: null };
 
-  // bônus: pega auth.uid() direto do banco
+  // auth.uid() visto pelo banco
   const { data: uidDb, error: uidDbErr } = await supabase.rpc("debug_auth_uid");
 
   return NextResponse.json({

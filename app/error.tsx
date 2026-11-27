@@ -12,7 +12,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
         <main className="mx-auto mt-16 max-w-lg rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
           <h1 className="text-xl font-semibold">Ocorreu um erro</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Nao foi possivel carregar esta pagina.
+            Não foi possível carregar esta página.
           </p>
           <p className="mt-2 text-xs text-slate-500">{error.message}</p>
           <button

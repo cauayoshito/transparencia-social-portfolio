@@ -234,14 +234,14 @@ export default async function ReportEditPage({ params, searchParams }: Props) {
               target="_blank"
               className="text-sm text-slate-700 hover:underline"
             >
-              🖨️ Exportar PDF
+              Exportar PDF
             </Link>
 
             <a
               href={`/dashboard/reports/${reportId}/excel`}
               className="text-sm text-emerald-700 hover:underline"
             >
-              📊 Gerar Excel
+              Gerar Excel
             </a>
 
             <Link
@@ -274,19 +274,19 @@ export default async function ReportEditPage({ params, searchParams }: Props) {
 
       {saved && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 text-sm">
-          Rascunho salvo ✅
+          Rascunho salvo.
         </div>
       )}
 
       {searchParams?.photo === "1" && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 text-sm">
-          Foto enviada ✅
+          Foto enviada.
         </div>
       )}
 
       {searchParams?.removed === "1" && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 text-sm">
-          Foto removida ✅
+          Foto removida.
         </div>
       )}
 
@@ -431,7 +431,7 @@ export default async function ReportEditPage({ params, searchParams }: Props) {
         </div>
       </section>
 
-      {/* Seções financeiras (12-15 do PHI) */}
+      {/* Seções financeiras */}
       <ReportFinancialSection
         reportId={reportId}
         canEdit={canEdit}

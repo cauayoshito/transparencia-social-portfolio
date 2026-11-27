@@ -90,9 +90,7 @@ async function requireProjectApprovedByUser(projectId: string, userId: string) {
   return project;
 }
 
-// ---------------------------------------------------------------------------
-// Budget items
-// ---------------------------------------------------------------------------
+// Itens de orçamento
 
 export async function saveProjectBudgetItemAction(formData: FormData) {
   const projectId = safeText(formData.get("project_id"));
@@ -177,9 +175,7 @@ export async function deleteProjectBudgetItemAction(formData: FormData) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Planned transfers
-// ---------------------------------------------------------------------------
+// Repasses previstos
 
 export async function saveProjectPlannedTransferAction(formData: FormData) {
   const projectId = safeText(formData.get("project_id"));

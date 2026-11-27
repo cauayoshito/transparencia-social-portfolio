@@ -27,7 +27,7 @@ export type UserContext = {
 };
 
 /**
- * Roles que você usa no app:
+ * Papéis resolvidos para o usuário:
  * - "ORG" quando tem qualquer organization_membership
  * - "INVESTOR" quando tem qualquer investor_membership
  * - "CONSULTANT" quando tem project_consultant ativo
@@ -44,7 +44,7 @@ function membershipServiceError(
   if (isSupabaseTableNotFoundError(rawMessage)) {
     return formatWrongSupabaseProjectError(
       baseMessage,
-      "Tabela nao encontrada no schema cache."
+      "Tabela não encontrada no schema cache."
     );
   }
   return `${baseMessage}: ${rawMessage}`;
@@ -65,7 +65,7 @@ export async function getInvestorMemberships(
   if (error) {
     throw new Error(
       membershipServiceError(
-        "Falha ao buscar vinculos de investidor",
+        "Falha ao buscar vínculos de investidor",
         error.message
       )
     );
@@ -89,7 +89,7 @@ export async function getOrganizationMemberships(
   if (error) {
     throw new Error(
       membershipServiceError(
-        "Falha ao buscar vinculos de organizacao",
+        "Falha ao buscar vínculos de organização",
         error.message
       )
     );
@@ -131,7 +131,7 @@ export async function getUserContext(userId: string): Promise<UserContext> {
   if (consultantLinksRes.error) {
     throw new Error(
       membershipServiceError(
-        "Falha ao buscar vinculo de consultoria",
+        "Falha ao buscar vínculo de consultoria",
         consultantLinksRes.error.message
       )
     );
@@ -170,7 +170,6 @@ export async function getUserContext(userId: string): Promise<UserContext> {
 }
 
 /**
- * Helpers opcionais
  */
 export function hasRole(ctx: UserContext, role: string): boolean {
   const target = normalizeRole(role);

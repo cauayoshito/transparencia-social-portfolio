@@ -119,7 +119,7 @@ export default function ReportCounterpartsSection({
                       {review?.execution ?? "Não avaliada"}
                     </span>
                     {review?.comment && (
-                      <span className="text-slate-600"> — {review.comment}</span>
+                      <span className="text-slate-600">: {review.comment}</span>
                     )}
                   </div>
                 )}

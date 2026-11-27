@@ -10,7 +10,7 @@ export async function signInAction(formData: FormData) {
   const password = String(formData.get("password") ?? "");
 
   if (!email || !password) {
-    redirect("/login?error=Email%20e%20senha%20sao%20obrigatorios.");
+    redirect("/login?error=E-mail%20e%20senha%20s%C3%A3o%20obrigat%C3%B3rios.");
   }
 
   const supabase = createClient();
@@ -26,7 +26,7 @@ export async function signUpAction(formData: FormData) {
   const password = String(formData.get("password") ?? "");
 
   if (!email || !password) {
-    redirect("/signup?error=Email%20e%20senha%20sao%20obrigatorios.");
+    redirect("/signup?error=E-mail%20e%20senha%20s%C3%A3o%20obrigat%C3%B3rios.");
   }
   if (password.length < 6) {
     redirect(
@@ -40,12 +40,12 @@ export async function signUpAction(formData: FormData) {
   if (error) redirect(`/signup?error=${encodeURIComponent(error.message)}`);
 
   // MVP: volta para login com aviso
-  redirect("/login?success=Cadastro%20criado.%20Faca%20login.");
+  redirect("/login?success=Cadastro%20criado.%20Fa%C3%A7a%20login.");
 }
 
 export async function requestPasswordResetAction(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
-  if (!email) redirect("/forgot-password?error=Informe%20o%20email.");
+  if (!email) redirect("/forgot-password?error=Informe%20o%20e-mail.");
 
   const supabase = createClient();
   const origin = headers().get("origin") ?? "";
@@ -62,7 +62,7 @@ export async function requestPasswordResetAction(formData: FormData) {
 
   // Não vaza se o e-mail existe
   redirect(
-    "/forgot-password?success=Se%20o%20email%20existir,%20enviamos%20o%20link%20de%20redefinicao."
+    "/forgot-password?success=Se%20o%20e-mail%20existir,%20enviamos%20o%20link%20de%20redefini%C3%A7%C3%A3o."
   );
 }
 
@@ -76,7 +76,7 @@ export async function updatePasswordAction(formData: FormData) {
     );
   }
   if (password !== confirm) {
-    redirect("/reset-password?error=As%20senhas%20nao%20conferem.");
+    redirect("/reset-password?error=As%20senhas%20n%C3%A3o%20conferem.");
   }
 
   const supabase = createClient();
@@ -88,7 +88,7 @@ export async function updatePasswordAction(formData: FormData) {
   } = await supabase.auth.getUser();
   if (userErr || !user) {
     redirect(
-      "/login?error=Sessao%20invalida.%20Solicite%20a%20redefinicao%20novamente."
+      "/login?error=Sess%C3%A3o%20inv%C3%A1lida.%20Solicite%20a%20redefini%C3%A7%C3%A3o%20novamente."
     );
   }
 
@@ -96,7 +96,7 @@ export async function updatePasswordAction(formData: FormData) {
   if (error)
     redirect(`/reset-password?error=${encodeURIComponent(error.message)}`);
 
-  redirect("/login?success=Senha%20atualizada.%20Faca%20login.");
+  redirect("/login?success=Senha%20atualizada.%20Fa%C3%A7a%20login.");
 }
 
 export async function signOutAction() {
@@ -105,9 +105,7 @@ export async function signOutAction() {
   redirect("/login");
 }
 
-// ─────────────────────────────────────────────────────────────────
-// FINANCIADOR: signup aberto — cria auth user + investor + membership
-// ─────────────────────────────────────────────────────────────────
+// FINANCIADOR: signup aberto. Cria auth user + investor + membership
 export async function signUpFinanciadorAction(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
@@ -152,12 +150,10 @@ export async function signUpFinanciadorAction(formData: FormData) {
 
   const userId = authData.user.id;
 
-  // Profile
   await adminDb
     .from("profiles")
     .upsert({ id: userId, full_name: fullName, email }, { onConflict: "id" });
 
-  // Investor
   const { data: investorData, error: investorErr } = await adminDb
     .from("investors")
     .insert({ name: investorName, document })

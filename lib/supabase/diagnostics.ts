@@ -72,7 +72,7 @@ export function formatWrongSupabaseProjectError(baseMessage: string, details: st
   }
 
   if (expectedProjectRef && !isExpectedProject) {
-    hint += " Possivel mismatch de ambiente.";
+    hint += " Possível divergência de ambiente.";
   }
 
   return `${baseMessage}: ${details} ${hint}`;

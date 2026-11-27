@@ -1,7 +1,7 @@
 /**
  * Report Activities Service
  *
- * Acompanhamento de atividades do relatório (modelo PHI):
+ * Acompanhamento de atividades do relatório:
  * Mês, Ano, Atividade, Execução, Avaliação de processos/resultados/comentários.
  *
  * Tabela: report_activities

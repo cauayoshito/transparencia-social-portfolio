@@ -130,7 +130,7 @@ export default async function DashboardReportsPage({ searchParams }: PageProps) 
   const canDuplicate = role === "ORG" || role === "INVESTOR";
   const canDelete = role === "ORG" || role === "INVESTOR";
 
-  // ── Filtro de status (navegação por querystring) ──
+  // Filtro de status (navegação por querystring)
   const activeStatus = String(searchParams?.status ?? "ALL").toUpperCase();
   const allReports = reports ?? [];
   const statusCounts = STATUS_FILTERS.reduce((acc, f) => {
@@ -166,7 +166,7 @@ export default async function DashboardReportsPage({ searchParams }: PageProps) 
         </Link>
       </header>
 
-      {/* ── Formulário de criação — SOMENTE ORG ── */}
+      {/* Formulário de criação (ORG e financiador) */}
       {canCreate && (
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="mb-4">
@@ -263,7 +263,7 @@ export default async function DashboardReportsPage({ searchParams }: PageProps) 
         </section>
       )}
 
-      {/* ── Tabela de relatórios ── */}
+      {/* Tabela de relatórios */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-200 bg-slate-50 px-4 py-3">
           <h2 className="font-semibold text-slate-900">

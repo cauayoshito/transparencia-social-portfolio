@@ -37,7 +37,7 @@ export async function createProjectMilestoneAction(formData: FormData) {
   if (!projectId) {
     redirect(
       `/dashboard/projects?error=${encodeURIComponent(
-        "Nao foi possivel identificar o projeto."
+        "Não foi possível identificar o projeto."
       )}`
     );
   }
@@ -55,7 +55,7 @@ export async function createProjectMilestoneAction(formData: FormData) {
     });
   } catch (error) {
     redirectToProjectPlan(projectId, {
-      error: readErrorMessage(error, "Nao foi possivel cadastrar o marco."),
+      error: readErrorMessage(error, "Não foi possível cadastrar o marco."),
     });
   }
 
@@ -74,14 +74,14 @@ export async function updateProjectMilestoneAction(formData: FormData) {
   if (!projectId) {
     redirect(
       `/dashboard/projects?error=${encodeURIComponent(
-        "Nao foi possivel identificar o projeto."
+        "Não foi possível identificar o projeto."
       )}`
     );
   }
 
   if (!milestoneId) {
     redirectToProjectPlan(projectId, {
-      error: "Nao foi possivel identificar o marco selecionado.",
+      error: "Não foi possível identificar o marco selecionado.",
     });
   }
 
@@ -97,7 +97,7 @@ export async function updateProjectMilestoneAction(formData: FormData) {
     });
   } catch (error) {
     redirectToProjectPlan(projectId, {
-      error: readErrorMessage(error, "Nao foi possivel atualizar o marco."),
+      error: readErrorMessage(error, "Não foi possível atualizar o marco."),
     });
   }
 
@@ -116,14 +116,14 @@ export async function deleteProjectMilestoneAction(formData: FormData) {
   if (!projectId) {
     redirect(
       `/dashboard/projects?error=${encodeURIComponent(
-        "Nao foi possivel identificar o projeto."
+        "Não foi possível identificar o projeto."
       )}`
     );
   }
 
   if (!milestoneId) {
     redirectToProjectPlan(projectId, {
-      error: "Nao foi possivel identificar o marco selecionado.",
+      error: "Não foi possível identificar o marco selecionado.",
     });
   }
 
@@ -131,7 +131,7 @@ export async function deleteProjectMilestoneAction(formData: FormData) {
     await deleteProjectMilestone(milestoneId, projectId);
   } catch (error) {
     redirectToProjectPlan(projectId, {
-      error: readErrorMessage(error, "Nao foi possivel remover o marco."),
+      error: readErrorMessage(error, "Não foi possível remover o marco."),
     });
   }
 

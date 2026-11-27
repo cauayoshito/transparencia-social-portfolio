@@ -127,7 +127,7 @@ export default function GoalsBreakdown({
             href="/dashboard/projects"
             className="text-sm font-medium text-blue-600 hover:underline"
           >
-            +{rest} meta{rest === 1 ? "" : "s"} — ver nos projetos
+            +{rest} meta{rest === 1 ? "" : "s"}. Ver nos projetos
           </Link>
         </div>
       )}

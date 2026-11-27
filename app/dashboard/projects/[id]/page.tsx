@@ -222,7 +222,7 @@ export default async function DashboardProjectDetailPage({
   }
   const organizationName = (organization as any)?.name ?? (organization as any)?.legal_name ?? null;
 
-  // P2.1: INVESTOR/CONSULTANT = somente leitura (vê dados, não edita)
+  // INVESTOR/CONSULTANT = somente leitura (vê dados, não edita)
   const isReadOnly = !isOrgUser;
 
   const isLockedForOrg =
@@ -232,15 +232,15 @@ export default async function DashboardProjectDetailPage({
   const canEditProjectContent =
     isOrgUser && (status === "DRAFT" || status === "DEVOLVIDO");
 
-  // P0: Consultor pode iniciar análise (ENVIADO → EM_ANALISE), mas NÃO pode aprovar/devolver
+  // Consultor pode iniciar análise (ENVIADO → EM_ANALISE), mas NÃO pode aprovar/devolver
   const canStartReview = status === "ENVIADO" && (consultant || isInvestor);
   const canResubmit = status === "DEVOLVIDO" && isOrgUser;
   const canSubmit = status === "DRAFT" && isOrgUser;
-  // P0: Somente INVESTOR pode aprovar/devolver projeto. Consultor pode apenas recomendar.
+  // Somente INVESTOR pode aprovar/devolver projeto. Consultor pode apenas recomendar.
   const canReview = status === "EM_ANALISE" && isInvestor;
   const canRecommendProject = status === "EM_ANALISE" && consultant;
 
-  // P0: Investidor pode atribuir consultores
+  // Investidor pode atribuir consultores
   let availableConsultants: Array<{ user_id: string; full_name: string | null; email: string | null }> = [];
   if (isInvestor) {
     try {
@@ -252,7 +252,7 @@ export default async function DashboardProjectDetailPage({
         );
       }
     } catch {
-      // Silently fail — UI will just not show the assignment form
+      // Se falhar, a tela só deixa de mostrar o formulário de atribuição.
     }
   }
 
@@ -464,7 +464,7 @@ export default async function DashboardProjectDetailPage({
                 />
               )}
 
-              {/* P0: Investidor pode atribuir/remover consultores */}
+              {/* Investidor pode atribuir/remover consultores */}
               {isInvestor && (
                 <AssignConsultant
                   projectId={String(project.id)}
@@ -473,7 +473,7 @@ export default async function DashboardProjectDetailPage({
                 />
               )}
 
-              {/* Documentos institucionais — seção compacta dentro de Visão geral */}
+              {/* Documentos institucionais: seção compacta dentro de Visão geral */}
               {isLockedForOrg ? (
                 <div className="pointer-events-none select-none opacity-90">
                   <ProjectDocuments

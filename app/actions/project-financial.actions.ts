@@ -1,12 +1,12 @@
 "use server";
 
 /**
- * DEPRECATED: Este action salvava dados financeiros no campo JSONB
+ * Descontinuado. Este action salvava dados financeiros no campo JSONB
  * projects.financial_data. O módulo financeiro agora usa tabelas
  * normalizadas (report_financial_items, report_receipts, etc.)
  * preenchidas via edição de relatório.
  *
- * Este action é mantido apenas por backward-compatibility.
+ * Fica aqui só por compatibilidade com formulários antigos.
  * Novos fluxos devem usar report-financial.actions.ts.
  *
  * O campo projects.financial_data NÃO foi removido do banco,
@@ -33,8 +33,7 @@ function toNumberLoose(input: string) {
 }
 
 /**
- * @deprecated Use report-financial.actions.ts instead.
- * Kept for backward compatibility only.
+ * @deprecated Use report-financial.actions.ts.
  */
 export async function updateProjectFinancialAction(formData: FormData) {
   const projectId = safeText(formData.get("project_id"));
