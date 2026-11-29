@@ -18,16 +18,10 @@ Precisa de Node.js 18.17 ou mais recente (testado com o 22) e de um projeto no S
 npm install
 ```
 
-Crie um `.env.local` na raiz:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://<seu-projeto>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
-SUPABASE_SERVICE_ROLE_KEY=<service role key>
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
+Copie o `.env.example` para `.env.local` e preencha com as chaves do seu projeto (Supabase > Project Settings > API):
 
 ```bash
+cp .env.example .env.local
 npm run dev     # http://localhost:3000
 npm run lint
 npm run build
