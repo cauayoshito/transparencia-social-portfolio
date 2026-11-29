@@ -7,9 +7,6 @@ const nextConfig = {
       "@supabase/auth-helpers-nextjs",
     ],
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     remotePatterns: [
       {
