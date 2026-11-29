@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   deleteOrgDocumentRow,
   upsertOrgDocumentRow,
-} from "@/services/organization_documents.service";
+} from "@/services/organization-documents.service";
 
 function safeFileName(name: string) {
   return name.replace(/[^\w.\-]+/g, "_");

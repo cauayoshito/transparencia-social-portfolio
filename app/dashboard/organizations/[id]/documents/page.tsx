@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   listOrgDocuments,
   createSignedUrl,
-} from "@/services/organization_documents.service";
+} from "@/services/organization-documents.service";
 import {
   uploadOrganizationDocumentAction,
   deleteOrganizationDocumentAction,

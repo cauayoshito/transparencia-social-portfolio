@@ -8,7 +8,7 @@ import {
   getProfileById,
   listOrganizationMembers,
 } from "@/services/organizations.service";
-import { getQuestionnaireByOrgId } from "@/services/organization_questionnaire.service";
+import { getQuestionnaireByOrgId } from "@/services/organization-questionnaire.service";
 import { updateOrganizationAction } from "@/app/actions/organizations.actions";
 import { uploadOrganizationLogoAction } from "@/app/actions/organization-logo.actions";
 import { upsertOrganizationQuestionnaireAction } from "@/app/actions/organization-questionnaire.actions";
