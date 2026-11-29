@@ -1,168 +1,44 @@
-<div align="center">
-
 # Transparência Social
 
-**Plataforma multi-tenant de gestão de projetos sociais com prestação de contas estruturada entre organizações e financiadores.**
+Sistema web de prestação de contas de projetos sociais: a organização executora preenche relatórios por período e o consultor ou o financiador do projeto avalia, devolve ou aprova.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-000000?style=for-the-badge&logo=vercel)](https://transparencia-social-fase1.vercel.app)
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Supabase](https://img.shields.io/badge/Supabase-Postgres-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[PRINT AQUI]
 
-[**Demo ao vivo**](https://transparencia-social-fase1.vercel.app) · [Documentação](./docs) · [Diagrama de fluxo](./docs/diagrams)
+**Stack:** Next.js 14 (App Router, Server Actions) · TypeScript · Supabase (Postgres, Auth, Storage, RLS) · Tailwind CSS · xlsx
 
-</div>
+## Arquitetura e decisões
 
----
+As escritas passam por Server Actions (`app/actions/`), que usam a camada `services/`, separada por domínio. A permissão é checada em duas camadas: no servidor, o perfil é resolvido pelos vínculos do usuário (`lib/roles.ts`), e no banco as policies de RLS chamam funções SQL como `phi_can_access_project`, para o isolamento entre organizações não depender só do filtro no código. A service role (`lib/supabase/admin.ts`) só entra no cadastro e no aceite de convite, quando o usuário ainda não tem sessão. Organização não se cadastra sozinha: o financiador gera um convite com token de 30 dias e o aceite cria conta, organização e vínculo. O relatório é aprovado pelo consultor do projeto, se houver, ou pelo financiador. O gasto de cada item do orçamento é a soma dos recibos ligados a ele, e o resumo financeiro é uma VIEW (`report_financial_summary`), não uma tabela para manter em sincronia. O PDF sai da impressão do navegador numa página própria (`/print`) e o Excel é gerado com `xlsx` num route handler.
 
-## Demonstração
+## Como rodar localmente
 
-**Screenshots:** veja [`docs/screenshots/`](docs/screenshots/) para capturas de tela das principais telas.
-
-**Diagrama de fluxo:** [`docs/diagrams/fluxo-transparencia-social.mermaid`](docs/diagrams/fluxo-transparencia-social.mermaid)
-
-## Funcionalidades
-
-### Gestão de projetos
-- Criação de projetos com objetivos, marcos e orçamento
-- Abas separadas para Plano, Financeiro, Documentos e Relatórios
-- Guard de alterações não salvas ao trocar de aba
-
-### Relatórios e prestação de contas
-- Templates de relatório por tipo de projeto (Incentivado, Recursos Públicos, Recursos Próprios)
-- Seções configuráveis com campos preenchíveis
-- Resumo financeiro consolidado por projeto
-- Upload de documentos com tipo e descrição (Declaração, Certidão, etc.)
-
-### Multi-papéis com controle de acesso
-| Papel | Acesso |
-|-------|--------|
-| **Organização** | Gerencia seus próprios projetos e relatórios |
-| **Financiador** | Visualiza projetos e relatórios das organizações vinculadas |
-| **Consultor** | Acesso de leitura a projetos onde foi adicionado |
-
-### Onboarding por convite (Fase 2)
-- Financiador convida organização por e-mail com token de aceite
-- Organização cria conta já vinculada ao financiador via link seguro
-- Projetos exigem vínculo ativo para serem criados
-
-### Segurança
-- Row Level Security (RLS) no Supabase em todas as tabelas
-- Middleware de autenticação protegendo rotas do dashboard
-- Service role usado só no servidor, nunca exposto ao cliente
-- 20+ migrations documentando evolução incremental do schema
-
-## Stack
-
-| Camada | Tecnologia |
-|--------|-----------|
-| Framework | Next.js 14 (App Router, Server Components, Server Actions) |
-| Linguagem | TypeScript |
-| Backend | Supabase (PostgreSQL, Auth, Storage) |
-| Estilo | Tailwind CSS |
-| Ícones | Lucide React |
-| Deploy | Vercel (recomendado) |
-
-## Estrutura do projeto
-
-```
-app/
-├── dashboard/
-│   ├── projects/         # Listagem, criação e detalhe de projetos
-│   ├── reports/          # Relatórios por organização
-│   ├── organizations/    # Gestão de organizações e convites (Financiador)
-│   └── entities/         # Entidades institucionais (Fase 1)
-├── signup/               # Seleção de perfil: Financiador ou Organização
-├── accept-financier-invite/  # Aceite de convite com criação de conta
-└── actions/              # Server Actions (auth, projetos, relatórios, convites)
-
-components/
-├── dashboard/            # DashboardOrg, DashboardInvestor, DashboardConsultor
-├── projects/             # Formulários e visualizações de projeto
-├── reports/              # Editor e visualização de relatórios
-└── ui/                   # Componentes reutilizáveis
-
-services/                 # Camada de acesso ao banco (por domínio)
-supabase/migrations/      # 31 migrations incrementais do schema
-lib/supabase/             # Clients: browser, server, admin (service role)
-types/                    # Types TypeScript compartilhados
-```
-
-## Rodando localmente
-
-### Pré-requisitos
-- Node.js 18+
-- Conta no [Supabase](https://supabase.com) com projeto criado
-
-### 1. Instalar dependências
+Precisa de Node.js 18.17 ou mais recente (testado com o 22) e de um projeto no Supabase.
 
 ```bash
 npm install
 ```
 
-### 2. Configurar variáveis de ambiente
-
-Crie um arquivo `.env.local` na raiz:
+Crie um `.env.local` na raiz:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://<seu-projeto>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
-SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+SUPABASE_SERVICE_ROLE_KEY=<service role key>
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-As chaves estão em **Supabase Dashboard → Settings → API**.
-
-> `SUPABASE_SERVICE_ROLE_KEY` é usado apenas em server actions e nunca exposto ao cliente.
-
-### 3. Aplicar o schema
-
-Execute as migrations na ordem no **SQL Editor do Supabase** ou via CLI:
-
 ```bash
-supabase db push
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-O schema base está em [`docs/database/schema.sql`](docs/database/schema.sql).
+No Supabase, em Auth > URL Configuration, cadastre `http://localhost:3000/auth/callback` como Redirect URL. Sem ele, o link de redefinição de senha não funciona.
 
-### 4. Configurar Auth
+**Limitação do banco:** as migrations em `supabase/migrations/` partem de um banco que já tem as tabelas base (`organizations`, `projects`, `reports`, `report_templates`, os vínculos de membros, entre outras). O SQL dessas tabelas ainda não está no repositório, então um projeto Supabase vazio não fica pronto só com `supabase db push`. Sem o schema completo, o app sobe e as telas de login e cadastro abrem, mas o painel não funciona.
 
-Em **Supabase → Auth → URL Configuration**:
+O `next.config.js` libera imagens só do Storage do projeto Supabase original. Com outro projeto, troque o `hostname` para o logo das organizações aparecer.
 
-- **Site URL:** `http://localhost:3000`
-- **Redirect URLs:** `http://localhost:3000`, `http://localhost:3000/*`
+## Estado do projeto
 
-### 5. Iniciar o servidor
-
-```bash
-npm run dev
-```
-
-Acesse `http://localhost:3000`.
-
-## Fluxo de onboarding
-
-```
-1. Financiador acessa /signup/financiador → cria conta
-2. Financiador convida organização em /dashboard/organizations
-   → gera token com validade de 30 dias
-3. Financiador envia o link /accept-financier-invite?token=<uuid>
-4. Organização acessa o link → cria conta já vinculada ao financiador
-5. Organização acessa /dashboard/projects/new → cria projeto
-   (exige vínculo ativo com financiador)
-```
-
-Detalhes de arquitetura em [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md).
-
----
-
-## Documentação adicional
-
-| Arquivo | Conteúdo |
-|---------|----------|
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Histórico de correções do MVP |
-| [`docs/PHASE2_PLAN.md`](docs/PHASE2_PLAN.md) | Plano e decisões arquiteturais da Fase 2 |
-| [`docs/diagrams/`](docs/diagrams/) | Diagramas de fluxo (Mermaid + HTML interativo) |
-| [`docs/assets/`](docs/assets/) | Apresentação de entrega e auditoria técnica |
-| [`supabase/migrations/`](supabase/migrations/) | Histórico completo de migrations |
+Projeto real, feito sob contrato para uma consultoria do terceiro setor. A Fase 1 (perfis, projetos, relatórios e fluxo de aprovação) foi entregue em abril de 2026, e os ajustes da Fase 2 (formulários por tipo de projeto, orçamento, remanejamento, metas e exportação) foram até julho de 2026. Não há testes automatizados.
