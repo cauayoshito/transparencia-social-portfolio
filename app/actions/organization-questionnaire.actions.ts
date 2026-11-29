@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { isRedirectError } from "next/dist/client/components/redirect";
 import { isNotFoundError } from "next/dist/client/components/not-found";
-import { upsertQuestionnaire } from "@/services/organization_questionnaire.service";
+import { upsertQuestionnaire } from "@/services/organization-questionnaire.service";
 
 export async function upsertOrganizationQuestionnaireAction(
   formData: FormData

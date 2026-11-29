@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/services/auth.service";
 import { logAction } from "@/services/audit.service";
 import { createExportRecord } from "@/services/exports.service";
-import { getActiveTemplateForProjectType } from "@/services/reportTemplates.service";
+import { getActiveTemplateForProjectType } from "@/services/report-templates.service";
 import {
   approveReport,
   getCurrentVersion,
