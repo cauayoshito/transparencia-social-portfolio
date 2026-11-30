@@ -2,6 +2,16 @@
 
 Sistema web de prestação de contas de projetos sociais: a organização executora preenche relatórios por período e o consultor ou o financiador do projeto avalia, devolve ou aprova.
 
+**Demo:** [transparencia-social-portfolio.vercel.app](https://transparencia-social-portfolio.vercel.app), com dados fictícios. Um login por perfil:
+
+| Perfil | Login |
+|---|---|
+| Financiador | `investor@teste.com` |
+| Organização | `org_admin@teste.com` |
+| Consultor | `org_member@teste.com` |
+
+Senha das três contas: `[SENHA DEMO]`
+
 [PRINT AQUI]
 
 **Stack:** Next.js 14 (App Router, Server Actions) · TypeScript · Supabase (Postgres, Auth, Storage, RLS) · Tailwind CSS · xlsx
