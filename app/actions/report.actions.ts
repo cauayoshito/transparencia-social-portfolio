@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/services/auth.service";
 import { logAction } from "@/services/audit.service";
-import { createExportRecord } from "@/services/exports.service";
 import { getActiveTemplateForProjectType } from "@/services/report-templates.service";
 import {
   approveReport,
@@ -80,42 +79,6 @@ function getCurrentMonthPeriod(): {
     periodStart: toIsoDateLocal(firstDay),
     periodEnd: toIsoDateLocal(lastDay),
   };
-}
-
-function createStubPdfBuffer(reportId: string, versionNumber: number): Buffer {
-  const text = `Report ${reportId} v${versionNumber}`;
-  const escapedText = text.replace(/[()\\]/g, "\\$&");
-
-  const objects = [
-    "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-    "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
-    `4 0 obj\n<< /Length ${
-      `BT /F1 18 Tf 72 770 Td (${escapedText}) Tj ET`.length
-    } >>\nstream\nBT /F1 18 Tf 72 770 Td (${escapedText}) Tj ET\nendstream\nendobj\n`,
-    "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
-  ];
-
-  let body = "";
-  const offsets: number[] = [0];
-
-  for (const object of objects) {
-    offsets.push(Buffer.byteLength("%PDF-1.4\n" + body, "utf8"));
-    body += object;
-  }
-
-  const xrefStart = Buffer.byteLength("%PDF-1.4\n" + body, "utf8");
-  let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-
-  for (let i = 1; i <= objects.length; i += 1) {
-    xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
-  }
-
-  const trailer = `trailer\n<< /Size ${
-    objects.length + 1
-  } /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
-
-  return Buffer.from(`%PDF-1.4\n${body}${xref}${trailer}`, "utf8");
 }
 
 function isNextRedirectError(err: unknown): boolean {
@@ -361,66 +324,6 @@ export async function returnReportAction(reportId: string, comment: string) {
   revalidatePath(`/dashboard/reports/${reportId}`);
   revalidatePath(`/dashboard/projects/${(report as any).project_id}`);
   revalidatePath(`/dashboard/reports`);
-}
-
-// Exportação em PDF (stub; a exportação usada hoje é a página /print)
-
-export async function exportReportToPdfStubAction(
-  reportId: string
-): Promise<ActionResult> {
-  try {
-    const user = await requireUser();
-
-    const report = await getReport(reportId, user.id);
-    const currentVersion = await getCurrentVersion(reportId);
-
-    const versionNumber = (currentVersion as any)?.version_number ?? 1;
-    const filePath = `${reportId}/v${versionNumber}.pdf`;
-    const pdfBuffer = createStubPdfBuffer(reportId, versionNumber);
-
-    const supabase = createClient();
-
-    const {
-      data: { user: authUser },
-      error: authError,
-    } = await supabase.auth.getUser();
-
-    if (authError || !authUser) {
-      return {
-        ok: false,
-        error: "Falha ao identificar usuário autenticado para exportação.",
-      };
-    }
-
-    const { error: uploadError } = await supabase.storage
-      .from(REPORTS_BUCKET)
-      .upload(filePath, pdfBuffer, {
-        contentType: "application/pdf",
-        upsert: true,
-      });
-
-    if (uploadError) {
-      const message = uploadError.message
-        .toLowerCase()
-        .includes("bucket not found")
-        ? "Falha ao enviar PDF para Storage: bucket 'reports' não encontrado."
-        : `Falha ao enviar PDF para Storage: ${uploadError.message}`;
-      return { ok: false, error: message };
-    }
-
-    await createExportRecord(reportId, versionNumber, filePath, authUser.id);
-
-    revalidatePath(`/dashboard/reports/${reportId}`);
-    revalidatePath(`/dashboard/projects/${(report as any).project_id}`);
-    revalidatePath(`/dashboard/reports`);
-
-    return { ok: true, message: `Arquivo gerado em reports/${filePath}.` };
-  } catch (error) {
-    return {
-      ok: false,
-      error: error instanceof Error ? error.message : "Falha ao exportar PDF.",
-    };
-  }
 }
 
 // Duplicar / Excluir
