@@ -12,7 +12,11 @@ Sistema web de prestação de contas de projetos sociais: a organização execut
 
 Senha das três contas: `[SENHA DEMO]`
 
-[PRINT AQUI]
+![Painel do financiador](docs/screenshots/painel-financiador.png)
+
+Reprovar ou pedir ajuste exige um motivo, que a organização vê no relatório:
+
+![Modal de reprovação com motivo obrigatório](docs/screenshots/reprovar-com-motivo.png)
 
 **Stack:** Next.js 14 (App Router, Server Actions) · TypeScript · Supabase (Postgres, Auth, Storage, RLS) · Tailwind CSS · xlsx
 
