@@ -10,7 +10,7 @@ Sistema web de prestação de contas de projetos sociais: a organização execut
 | Organização | `org_admin@teste.com` |
 | Consultor | `org_member@teste.com` |
 
-Senha das três contas: `[SENHA DEMO]`
+Senha das três contas: `Caua2612`
 
 ![Painel do financiador](docs/screenshots/painel-financiador.png)
 
